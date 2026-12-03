@@ -1,4 +1,4 @@
-project('cacaoengine', 'c', 'cpp', meson_version: '>=1.10.2', version: '2026.1.0a-a1', license: 'Apache-2.0', default_options: [ 'cpp_std=c++20', 'b_vscrt=from_buildtype', 'default_library=static' ])
+project('cacaoengine', 'c', 'cpp', meson_version: '>=1.10.2', version: '2027.1.0a-a1', license: 'Apache-2.0', default_options: [ 'cpp_std=c++20', 'b_vscrt=from_buildtype', 'default_library=static' ])
 
 # We are Ninja-only
 if get_option('backend') != 'ninja'
