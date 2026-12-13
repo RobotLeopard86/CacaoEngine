@@ -26,21 +26,21 @@ engine_args = []
 engine_args_objcpp = []
 engine_deps = []
 
-# Default assets go first so that they can be included
-subdir('src' / 'assets')
-subdir('src' / 'shaders')
+# Assets and shaders go first so that they can be included
+subdir('data' / 'assets')
+subdir('data' / 'shaders')
 
 # Always-included core module
-subdir('src' / 'core')
+subdir('modules' / 'core' / 'src')
 
 # Windowing modules
 windowing_deps = []
 if host_machine.system() == 'windows'
-    subdir('src' / 'win32')
+    subdir('modules' / 'platform' / 'win32')
 elif host_machine.system() == 'darwin'
-    subdir('src' / 'macos')
+    subdir('modules' / 'platform' / 'macos')
 elif host_machine.system() == 'linux'
-    subdir('src' / 'linux')
+    subdir('modules' / 'platform' / 'linux')
 else
     error('Unsupported platform!')
 endif
@@ -60,4 +60,4 @@ libcacao = shared_library('cacao', sources: engine_srcs, include_directories: en
 cacao_dep = declare_dependency(include_directories: engine_headers, link_with: libcacao, sources: [engine_reflection], dependencies: [crossguid_headers, glm_dep, exathread_dep, commonlib_dep, astra_dep])
 
 # Game runtime
-subdir('src' / 'runtime')
+subdir('runtime')
