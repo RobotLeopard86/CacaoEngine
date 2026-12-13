@@ -36,11 +36,16 @@ subdir('modules' / 'core' / 'src')
 # Windowing modules
 windowing_deps = []
 if host_machine.system() == 'windows'
-    subdir('modules' / 'platform' / 'win32')
+    subdir('modules' / 'io' / 'win32')
 elif host_machine.system() == 'darwin'
-    subdir('modules' / 'platform' / 'macos')
+    subdir('modules' / 'io' / 'macos')
 elif host_machine.system() == 'linux'
-    subdir('modules' / 'platform' / 'linux')
+    if linux_windowing.length() <= 0
+        error('At least one Linux windowing system must be enabled!')
+    endif
+    foreach lw : linux_windowing
+        subdir('modules' / 'io' / lw)
+    endforeach
 else
     error('Unsupported platform!')
 endif
