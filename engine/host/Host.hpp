@@ -20,7 +20,7 @@ using namespace Cacao;
 
 void panic(const std::string& err, const std::string& hint);
 
-inline class Runtime {
+inline class GameHost {
   public:
 	Engine::InitConfig icfg = {};
 	std::unique_ptr<dynalo::library> gameBinary;
@@ -48,6 +48,6 @@ inline class Runtime {
 	void SetupEngine();
 	void LoadGame();
 	void Cleanup();
-} rt;
+} host;
 
 void CfgLoader();

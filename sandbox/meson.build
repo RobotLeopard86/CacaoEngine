@@ -9,10 +9,10 @@ sandbox = shared_module('sandbox', sources: [
     'src' / 'rotator.cpp',
     'src' / 'selfspinner.cpp',
     sandbox_reflection
-], include_directories: 'src', dependencies: cacaort_dep, name_prefix: '', install: false)
+], include_directories: 'src', dependencies: gamehost_dep, name_prefix: '', install: false)
 
 # Copy runtime executable
-custom_target('sandbox_rtsetup', command: [rtdata['setup_script'], rtdata['filelist'], meson.current_build_dir(), '@OUTPUT0@'], output: [host_machine.system() == 'windows' ? 'sandbox.exe' : 'sandbox', rtdata['filenames']], build_by_default: true, depends: rtdata['files'])
+custom_target('sandbox_rtsetup', command: [hostdata['setup_script'], hostdata['filelist'], meson.current_build_dir(), '@OUTPUT0@'], output: [host_machine.system() == 'windows' ? 'sandbox.exe' : 'sandbox', hostdata['filenames']], build_by_default: true, depends: hostdata['files'])
 
 # Specfile
 spec = configuration_data()

@@ -76,7 +76,7 @@ namespace Cacao {
 		/**
 		 * @brief Clear all factories from the registry
 		 *
-		 * @warning For use only by the engine or runtimes
+		 * @warning For use only by the engine or hosts
 		 */
 		void ClearAllFactories();
 

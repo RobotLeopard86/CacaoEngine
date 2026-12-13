@@ -12,7 +12,7 @@ namespace Cacao {
 
 	//Impl struct
 	struct Logger::Impl {
-		std::shared_ptr<spdlog::logger> engine, runtime, client;
+		std::shared_ptr<spdlog::logger> engine, host, client;
 		std::shared_ptr<spdlog::sinks::basic_file_sink_mt> logfileSink;
 		std::shared_ptr<spdlog::sinks::stdout_color_sink_mt> stdoutSink;
 		bool noLog;
@@ -40,10 +40,10 @@ namespace Cacao {
 
 		//Create and register loggers
 		impl->engine = std::make_shared<spdlog::logger>("engine", sinks.begin(), sinks.end());
-		impl->runtime = std::make_shared<spdlog::logger>("runtime", sinks.begin(), sinks.end());
+		impl->host = std::make_shared<spdlog::logger>("host", sinks.begin(), sinks.end());
 		impl->client = std::make_shared<spdlog::logger>("client", sinks.begin(), sinks.end());
 		spdlog::register_logger(impl->engine);
-		spdlog::register_logger(impl->runtime);
+		spdlog::register_logger(impl->host);
 		spdlog::register_logger(impl->client);
 		spdlog::set_level(spdlog::level::trace);
 
@@ -65,9 +65,9 @@ namespace Cacao {
 		return lt;
 	}
 
-	Logger::LogToken Logger::Runtime(Level level) {
+	Logger::LogToken Logger::Host(Level level) {
 		LogToken lt;
-		lt.src = LogToken::Source::Runtime;
+		lt.src = LogToken::Source::Host;
 		lt.lvl = level;
 		return lt;
 	}
@@ -89,8 +89,8 @@ namespace Cacao {
 			case LogToken::Source::Client:
 				logger = impl->client;
 				break;
-			case LogToken::Source::Runtime:
-				logger = impl->runtime;
+			case LogToken::Source::Host:
+				logger = impl->host;
 				break;
 			case LogToken::Source::Engine:
 				logger = impl->engine;

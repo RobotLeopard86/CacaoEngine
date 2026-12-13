@@ -50,7 +50,7 @@ namespace Cacao {
 			std::ostringstream oss;
 			enum class Source {
 				Client,
-				Runtime,
+				Host,
 				Engine
 			} src;
 
@@ -116,15 +116,15 @@ namespace Cacao {
 		static LogToken Engine(Level level = Level::Info);
 
 		/**
-		 * @brief Log a message from the runtime
+		 * @brief Log a message from the host
 		 *
-		 * @note For use only by engine runtimes.
+		 * @note For use only by hosts.
 		 *
 		 * @param level The severity of the message (optional, defaults to Info)
 		 *
 		 * @return A LogToken, which is streamed into like std::cout and logs the resulting message upon destruction. Do not store this return value.
 		 */
-		static LogToken Runtime(Level level = Level::Info);
+		static LogToken Host(Level level = Level::Info);
 
 		/**
 		 * @brief Log a message from the client

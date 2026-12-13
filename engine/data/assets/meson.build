@@ -1,5 +1,4 @@
 # Generate asset binary includes
-default_assets = []
 meshes = [
     'capsule', 'cone', 'cube', 'cylinder', 'quad', 'quadpyramid', 'sphere', 'tripyramid'
 ]

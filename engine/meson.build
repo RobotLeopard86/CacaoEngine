@@ -1,68 +1,76 @@
-# Obtain compiler
+# Get compiler
 cpp = meson.get_compiler('cpp')
 
-# Reflection
-engine_reflection = custom_target('cacaoengine.astra.hpp', output: 'cacaoengine.astra.hpp',
-	input: ['include' / 'Cacao' / 'Actor.hpp', 'include' / 'Cacao' / 'MeshRenderer.hpp', 'include' / 'Cacao' / 'AudioPlayer.hpp', 'include' / 'Cacao' / 'Script.hpp', 'include' / 'Cacao' / 'Substitutes.hpp'], console: true, command: [astra.get_variable('astra_generator'), '-c', meson.global_build_root(), '-o', 
-	meson.current_build_dir(), '-n', 'cacaoengine', '-p', 'Cacao', '@INPUT@'], 
-	install: true, install_dir: 'include' / 'Cacao')
-
-# Engine headers
-engine_headers = include_directories('include', '..' / 'libs' / 'asset' / 'include', '..' / 'libs' / 'image' / 'include', '..' / 'libs' / 'common' / 'include')
-install_subdir('include' / 'Cacao', install_dir: 'include')
-install_subdir(meson.current_build_dir() / 'astra_generated', install_dir: 'include' / 'Cacao')
-install_subdir('..' / 'libs' / 'asset' / 'include', install_dir: 'include', strip_directory: true)
-install_subdir('..' / 'libs' / 'common' / 'include', install_dir: 'include' / 'libcacaocommon', strip_directory: true)
-install_subdir('..' / 'libs' / 'image' / 'include', install_dir: 'include', strip_directory: true)
-install_subdir('..' / 'libs' / 'audiodecoder' / 'include', install_dir: 'include', strip_directory: true)
-
-# Headers private to modules
-module_private_headers = include_directories('src' / 'private')
-
-# Define data for modules to write into
-engine_inc = [engine_headers, module_private_headers]
-engine_srcs = [engine_reflection]
+# Define base lists
+engine_srcs = []
+engine_public = []
+engine_private = []
+engine_deps = []
 engine_args = []
 engine_args_objcpp = []
-engine_deps = []
 
-# Assets and shaders go first so that they can be included
+# Set SDK include root
+sdk_root = meson.current_build_dir() / 'sdk' / 'include'
+
+# Handle data
+default_assets = []
 subdir('data' / 'assets')
 subdir('data' / 'shaders')
 
-# Always-included core module
-subdir('modules' / 'core' / 'src')
+# Execute each module
+modules = ['core', 'audio', 'graphics', 'io', 'world']
+foreach mod : modules
+    # Reset module lists
+    module_src = []
+    module_public = []
+    module_private = []
+    module_deps = []
+    module_args = []
+    module_args_objcpp = []
 
-# Windowing modules
-windowing_deps = []
-if host_machine.system() == 'windows'
-    subdir('modules' / 'io' / 'win32')
-elif host_machine.system() == 'darwin'
-    subdir('modules' / 'io' / 'macos')
-elif host_machine.system() == 'linux'
-    if linux_windowing.length() <= 0
-        error('At least one Linux windowing system must be enabled!')
-    endif
-    foreach lw : linux_windowing
-        subdir('modules' / 'io' / lw)
-    endforeach
-else
-    error('Unsupported platform!')
-endif
+    # Execute module
+    subdir('modules' / mod)
+
+    # Add to engine-level lists
+    engine_srcs += module_src
+    engine_public += module_public
+    engine_private += module_private
+    engine_deps += module_deps
+    engine_args += module_args
+    engine_args_objcpp += module_args_objcpp
+endforeach
 
 # Merge Objective-C++ args
 engine_args_objcpp += engine_args
 engine_args_objcpp = engine_args_objcpp.flatten()
 
-# Graphics backends
-gfx_deps = []
-foreach b : backends
-    subdir('src' / b)
+
+# Public SDK generation
+sdk_files = []
+foreach p : engine_public
+    sdk_files += fs.copyfile(p, build_subdir: 'sdk/include/Cacao/' + p.parent().name(), install: true)
 endforeach
+foreach p : engine_private
+    fs.copyfile(p, build_subdir: 'sdk/include/Cacao/private/' + p.parent().name(), install: false)
+endforeach
+engine_inc += include_directories(sdk_root)
+
+# Reflection
+engine_reflection = custom_target('cacaoengine.astra.hpp', output: 'cacaoengine.astra.hpp', input: ['modules' / 'world' / 'public' / 'Actor.hpp', 
+    'modules' / 'world' / 'public'  / 'MeshRenderer.hpp', 'modules' / 'world' / 'public' / 'AudioPlayer.hpp', 'modules' / 'world' / 'public'  / 'Script.hpp', 
+    'modules' / 'core' / 'public' / 'Substitutes.hpp'], console: true, command: [astra.get_variable('astra_generator'), '-c', meson.global_build_root(), 
+    '-o', meson.current_build_dir(), '-n', 'cacaoengine', '-p', 'Cacao', '@INPUT@'], install: true, install_dir: 'include' / 'Cacao')
 
 # Engine library
-libcacao = shared_library('cacao', sources: engine_srcs, include_directories: engine_inc, dependencies: engine_deps, cpp_args: engine_args, objcpp_args: engine_args_objcpp, install: true)
-cacao_dep = declare_dependency(include_directories: engine_headers, link_with: libcacao, sources: [engine_reflection], dependencies: [crossguid_headers, glm_dep, exathread_dep, commonlib_dep, astra_dep])
+libcacao = shared_library('cacao',
+    sources: [engine_srcs, engine_reflection],
+    include_directories: engine_inc,
+    dependencies: engine_deps,
+    cpp_args: engine_args,
+    objcpp_args: engine_args_objcpp,
+    install: true)
 
-# Game runtime
-subdir('runtime')
+# Engine dependency
+
+# Game host executable
+subdir('host')

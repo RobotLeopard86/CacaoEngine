@@ -9,10 +9,10 @@
 #include <filesystem>
 #include <string>
 
-#include "Runtime.hpp"
+#include "Host.hpp"
 
 #include "astra/yaml.hpp"
-#include "cacaort.astra.hpp"// IWYU pragma: keep
+#include "cacaohost.astra.hpp"// IWYU pragma: keep
 
 void panic(const std::string& err, const std::string& hint) {
 	std::cerr << "\x1b[1;91mERROR: \x1b[0m" << err << "!\n"
@@ -57,36 +57,36 @@ int main(int argc, char* argv[]) {
 	//Read and parse the spec file
 	try {
 		YAML::Node specRoot = YAML::LoadFile("cacaospec.yml");
-		rt.cacaospec = astra::yaml::fromNode<Runtime::Cacaospec>(specRoot);
+		host.cacaospec = astra::yaml::fromNode<GameHost::Cacaospec>(specRoot);
 	} catch(const std::exception& e) {
 		panic(std::string("Cacaospec file is invalid: ") + e.what(), std::string("This usually means the game bundle is not correctly set up. See the documentation at https://robotleopard86.github.io/CacaoEngine/") + CACAO_VER + "/manual/bundles.html for details");
 	}
 #ifdef __APPLE__
-	if(inAppBundle) rt.cacaospec.binary = "../Frameworks/" + rt.cacaospec.binary;
+	if(inAppBundle) host.cacaospec.binary = "../Frameworks/" + host.cacaospec.binary;
 #endif
-	if(!std::filesystem::exists(rt.cacaospec.binary)) panic("Game binary does not exist",
+	if(!std::filesystem::exists(host.cacaospec.binary)) panic("Game binary does not exist",
 		std::string("This usually means the game bundle is not correctly set up. See the documentation at https://robotleopard86.github.io/CacaoEngine/") + CACAO_VER + "/manual/bundles.html for details");
-	rt.cacaospec.binary = std::filesystem::absolute(rt.cacaospec.binary).string();
+	host.cacaospec.binary = std::filesystem::absolute(host.cacaospec.binary).string();
 
 	//Configure CLI
-	CLI::App app(rt.cacaospec.meta.title, std::filesystem::path(argv[0]).filename().string());
-	rt.icfg.initialRequestedBackend = "vulkan";
-	rt.icfg.clientID = ClientIdentity {.id = rt.cacaospec.meta.pkgId, .displayName = rt.cacaospec.meta.title};
+	CLI::App app(host.cacaospec.meta.title, std::filesystem::path(argv[0]).filename().string());
+	host.icfg.initialRequestedBackend = "vulkan";
+	host.icfg.clientID = ClientIdentity {.id = host.cacaospec.meta.pkgId, .displayName = host.cacaospec.meta.title};
 
 	//Backend option
-	app.add_option("--backend,-B", rt.icfg.initialRequestedBackend, "The preferred backend to use. One of ['opengl', 'vulkan'];")->default_val("vulkan")->check([](const std::string& v) {
+	app.add_option("--backend,-B", host.icfg.initialRequestedBackend, "The preferred backend to use. One of ['opengl', 'vulkan'];")->default_val("vulkan")->check([](const std::string& v) {
 		const std::array<std::string, 2> okBackends = {"opengl", "vulkan"};
 		return (std::find(okBackends.cbegin(), okBackends.cend(), v) != okBackends.cend() ? "" : "The provided value is not valid!");
 	});
 
 #ifdef __linux__
 	//X11 option
-	app.add_flag_callback("--x11-only,-x", []() { rt.icfg.preferredWindowProvider = "x11"; }, "Force the usage of X11 for windowing.")->default_val(false);
+	app.add_flag_callback("--x11-only,-x", []() { host.icfg.preferredWindowProvider = "x11"; }, "Force the usage of X11 for windowing.")->default_val(false);
 #endif
 
 	//Logging options
-	app.add_flag_callback("--quiet,-q", []() { rt.icfg.suppressConsoleLogging = true; }, "Suppress all console logging output.")->default_val(false);
-	app.add_flag_callback("--no-file-log,-N", []() { rt.icfg.suppressFileLogging = true; }, "Suppress creation and use of logfile.")->default_val(false);
+	app.add_flag_callback("--quiet,-q", []() { host.icfg.suppressConsoleLogging = true; }, "Suppress all console logging output.")->default_val(false);
+	app.add_flag_callback("--no-file-log,-N", []() { host.icfg.suppressFileLogging = true; }, "Suppress creation and use of logfile.")->default_val(false);
 
 #ifdef __APPLE__
 	//macOS chatter
@@ -103,29 +103,29 @@ int main(int argc, char* argv[]) {
 
 	//Engine setup
 	try {
-		rt.SetupEngine();
+		host.SetupEngine();
 	} catch(const std::exception& e) {
-		Logger::Runtime(Logger::Level::Error) << "(Cacao Engine External Exception) " << e.what();
-		Logger::Runtime(Logger::Level::Fatal) << "A fatal error has occurred in engine initialization. Exiting...";
+		Logger::Host(Logger::Level::Error) << "(Cacao Engine External Exception) " << e.what();
+		Logger::Host(Logger::Level::Fatal) << "A fatal error has occurred in engine initialization. Exiting...";
 		if(Engine::Get().GetState() == Engine::State::Ready) Engine::Get().GfxShutdown();
 		if(Engine::Get().GetState() == Engine::State::Alive) Engine::Get().CoreShutdown();
-		Logger::Runtime(Logger::Level::Warn) << "Engine exited with an error code!";
-		Logger::Runtime(Logger::Level::Warn) << "If you are an end user seeing this error, please report it to the application developer.";
+		Logger::Host(Logger::Level::Warn) << "Engine exited with an error code!";
+		Logger::Host(Logger::Level::Warn) << "If you are an end user seeing this error, please report it to the application developer.";
 		exit(-1);
 	}
 
 	//Prepare game to run
 	//This is where we load initial resources and whatnot
 	try {
-		rt.LoadGame();
+		host.LoadGame();
 	} catch(const std::exception& e) {
-		Logger::Runtime(Logger::Level::Error) << "(Cacao Engine External Exception) " << e.what();
-		Logger::Runtime(Logger::Level::Fatal) << "A fatal error has occurred in game initialization. Exiting...";
-		rt.Cleanup();
+		Logger::Host(Logger::Level::Error) << "(Cacao Engine External Exception) " << e.what();
+		Logger::Host(Logger::Level::Fatal) << "A fatal error has occurred in game initialization. Exiting...";
+		host.Cleanup();
 		Engine::Get().GfxShutdown();
 		Engine::Get().CoreShutdown();
-		Logger::Runtime(Logger::Level::Warn) << "Engine exited with an error code!";
-		Logger::Runtime(Logger::Level::Warn) << "If you are an end user seeing this error, please report it to the application developer.";
+		Logger::Host(Logger::Level::Warn) << "Engine exited with an error code!";
+		Logger::Host(Logger::Level::Warn) << "If you are an end user seeing this error, please report it to the application developer.";
 		exit(-1);
 	}
 
@@ -136,7 +136,7 @@ int main(int argc, char* argv[]) {
 	Engine::Get().GfxShutdown();
 
 	//Run cleanup tasks (unload game data)
-	rt.Cleanup();
+	host.Cleanup();
 
 	//Stop the engine fully
 	Engine::Get().CoreShutdown();

@@ -2,7 +2,7 @@
 #include "Cacao/Exceptions.hpp"
 #include "Cacao/Log.hpp"
 #include "Cacao/WorldManager.hpp"
-#include "Runtime.hpp"
+#include "Host.hpp"
 #include "abi/ABI.hpp"
 
 #include "libcacaoasset.hpp"
@@ -12,7 +12,7 @@
 #include <memory>
 #include <stdexcept>
 
-void Runtime::SetupEngine() {
+void GameHost::SetupEngine() {
 	//Initialize engine
 	Engine::Get().CoreInit(icfg);
 	Engine::Get().GfxInit();
@@ -21,7 +21,7 @@ void Runtime::SetupEngine() {
 	CfgLoader();
 }
 
-ABIHandshakeInfo GetRuntimeABIInfo() {
+ABIHandshakeInfo GetHostABIInfo() {
 	ABIHandshakeInfo abi {};
 
 	abi.pointerSz = sizeof(void*);
@@ -83,21 +83,21 @@ ABIHandshakeInfo GetRuntimeABIInfo() {
 	return abi;
 }
 
-void Runtime::LoadGame() {
-	Logger::Runtime() << "Welcome to \"" << cacaospec.meta.title << "\" (" << cacaospec.meta.pkgId << ")!";
-	Logger::Runtime(Logger::Level::Trace) << "Loading game binary...";
+void GameHost::LoadGame() {
+	Logger::Host() << "Welcome to \"" << cacaospec.meta.title << "\" (" << cacaospec.meta.pkgId << ")!";
+	Logger::Host(Logger::Level::Trace) << "Loading game binary...";
 
 	//Load binary
 	gameBinary = std::make_unique<dynalo::library>(cacaospec.binary);
 
 	//Perform ABI checks
-	Logger::Runtime(Logger::Level::Trace) << "Performing ABI compatibility checks...";
+	Logger::Host(Logger::Level::Trace) << "Performing ABI compatibility checks...";
 	ABIHandshakeInfo gameABI = gameBinary->get_function<ABIHandshakeInfo()>("__CacaoAbiInfoHandshake")();
-	ABIHandshakeInfo ourABI = GetRuntimeABIInfo();
-#define binpanic(msg)                                                                                                                                            \
-	{                                                                                                                                                            \
-		Logger::Runtime(Logger::Level::Error) << msg << "! This usually means the game binary was not compiled with the correct settings to match the runtime."; \
-		throw 0;                                                                                                                                                 \
+	ABIHandshakeInfo ourABI = GetHostABIInfo();
+#define binpanic(msg)                                                                                                                                      \
+	{                                                                                                                                                      \
+		Logger::Host(Logger::Level::Error) << msg << "! This usually means the game binary was not compiled with the correct settings to match the host."; \
+		throw 0;                                                                                                                                           \
 	}
 	if(gameABI.dbg != ourABI.dbg) binpanic("Debug mode mismatch");
 	if(gameABI.pointerSz != ourABI.pointerSz) binpanic("Pointer size mismatch");
@@ -118,7 +118,7 @@ void Runtime::LoadGame() {
 		} else if(ourCompiler.compare("gcc") == 0) {
 			binpanic("Compiler mismatch");
 		} else {
-			binpanic("Unknown runtime compiler");
+			binpanic("Unknown host compiler");
 		}
 	}
 #endif
@@ -127,7 +127,7 @@ void Runtime::LoadGame() {
 	try {
 		funcs.clientThrow();
 	} catch(const std::exception& e) {
-		if(std::string(e.what()).compare("exceptions ok") != 0) binpanic("Runtime cannot receive game exceptions");
+		if(std::string(e.what()).compare("exceptions ok") != 0) binpanic("Engine cannot receive game exceptions");
 	}
 	if(!funcs.engineThrow([]() {
 		   throw std::runtime_error("exceptions ok");
@@ -139,7 +139,7 @@ void Runtime::LoadGame() {
 	if(funcs.engineConsumeCallback()(72) != 74) binpanic("Engine cannot receive game binary callbacks!");
 #undef binpanic
 
-	Logger::Runtime(Logger::Level::Trace) << "Scanning resources...";
+	Logger::Host(Logger::Level::Trace) << "Scanning resources...";
 	Check<FileNotFoundException>(std::filesystem::exists("worlds") && std::filesystem::is_directory("worlds"), "Worlds directory does not exist!");
 	Check<FileNotFoundException>(std::filesystem::exists("packs") && std::filesystem::is_directory("packs"), "Asset packs directory does not exist!");
 	for(const std::filesystem::path& p : std::filesystem::directory_iterator("worlds")) {
@@ -154,21 +154,21 @@ void Runtime::LoadGame() {
 		}
 	}
 
-	Logger::Runtime(Logger::Level::Trace) << "Registering types...";
+	Logger::Host(Logger::Level::Trace) << "Registering types...";
 	gameBinary->get_function<void()>("__CacaoRegisterTypes")();
 
-	Logger::Runtime() << "Game package successfully loaded!";
-	Logger::Runtime(Logger::Level::Trace) << "Preparing to run...";
+	Logger::Host() << "Game package successfully loaded!";
+	Logger::Host(Logger::Level::Trace) << "Preparing to run...";
 
 	//Load and activate initial world
 	WorldManager::Get().SetActiveWorld(rt.cacaospec.startupWorld);
 }
 
-void Runtime::Cleanup() {
+void GameHost::Cleanup() {
 	//Clear code registry
 	CodeRegistry::Get().ClearAllFactories();
 
 	//Unload binary
-	Logger::Runtime(Logger::Level::Trace) << "Unloading game binary...";
+	Logger::Host(Logger::Level::Trace) << "Unloading game binary...";
 	gameBinary.reset();
 }

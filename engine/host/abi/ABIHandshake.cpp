@@ -1,4 +1,4 @@
-//This file is not part of the runtime itself; rather it is compiled into games using the runtime to perform ABI verification
+//This file is not part of the host itself; rather it is compiled into games using the host to perform ABI verification
 
 #include "ABI.hpp"
 
