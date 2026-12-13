@@ -1,6 +1,6 @@
 # Render pipeline shaders
-vertex_pipeline = custom_target('vertex_pipeline.inc', input: meson.project_source_root() / 'engine' / 'src' / 'shaders' / 'pipeline' / 'vertex_pipeline.slang', output: 'vertex_pipeline.inc', command: [python, meson.project_source_root() / 'scripts' / 'includable.py', '@INPUT@', '@OUTDIR@'])
-fragment_pipeline = custom_target('fragment_pipeline.inc', input: meson.project_source_root() / 'engine' / 'src' / 'shaders' / 'pipeline' / 'fragment_pipeline.slang', output: 'fragment_pipeline.inc', command: [python, meson.project_source_root() / 'scripts' / 'includable.py', '@INPUT@', '@OUTDIR@'])
+vertex_pipeline = custom_target('vertex_pipeline.inc', input: meson.project_source_root() / 'engine' / 'data' / 'shaders' / 'pipeline' / 'vertex_pipeline.slang', output: 'vertex_pipeline.inc', command: [python, meson.project_source_root() / 'scripts' / 'includable.py', '@INPUT@', '@OUTDIR@'])
+fragment_pipeline = custom_target('fragment_pipeline.inc', input: meson.project_source_root() / 'engine' / 'data' / 'shaders' / 'pipeline' / 'fragment_pipeline.slang', output: 'fragment_pipeline.inc', command: [python, meson.project_source_root() / 'scripts' / 'includable.py', '@INPUT@', '@OUTDIR@'])
 
 # Built-in shaders
 shaders = [

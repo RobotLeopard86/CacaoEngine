@@ -18,7 +18,6 @@ xdg_output_h = xdg_output[1]
 xdg_output_dep = declare_dependency(sources: xdg_output_h)
 
 # Wayland module
-engine_srcs += files('WlWindow.cpp')
-engine_srcs += xdg_output
-engine_inc += include_directories('.')
-engine_deps += [wayland_client, xkbcommon_dep, libdecor_dep, desktopsettings, xdg_output_dep]
+module_src += files('WaylandTypes.hpp', 'WaylandWindow.cpp')
+module_src += xdg_output
+module_deps += [wayland_client, xkbcommon_dep, libdecor_dep, desktopsettings, xdg_output_dep]
