@@ -20,6 +20,7 @@ The only external libraries that may be referenced in the headers are:
 * crossguid
 * Exathread
 * GLM
+* Astra
 * Cacao Engine libraries (those in the `libs` directory at the source tree root).
 
 ## Default Assets Library
