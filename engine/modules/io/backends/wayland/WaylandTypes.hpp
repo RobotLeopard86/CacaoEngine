@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Cacao/Window.hpp"
-#include "impl/Window.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Window.impl.hpp"
 
 #include "libdecor.h"
 #include "xdg-output-unstable-v1-client-protocol.h"

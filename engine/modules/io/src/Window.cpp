@@ -1,9 +1,9 @@
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Window.hpp"
-#include "Cacao/EventManager.hpp"
-#include "Cacao/Engine.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Cacao/Core/EventManager.hpp"
+#include "Cacao/Core/Engine.hpp"
 #include "SingletonGet.hpp"
-#include "impl/Window.hpp"
+#include "Window.impl.hpp"
 #ifdef __linux__
 #include "SafeGetenv.hpp"
 #endif

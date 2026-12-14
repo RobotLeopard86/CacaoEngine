@@ -1,8 +1,8 @@
 #pragma once
 
-#include "impl/Cubemap.hpp"
+#include "Cubemap.impl.hpp"
 
-#include "VulkanModule.hpp"
+#include "../VulkanModule.hpp"
 
 namespace Cacao {
 	class VulkanCubemapImpl : public Cubemap::Impl {

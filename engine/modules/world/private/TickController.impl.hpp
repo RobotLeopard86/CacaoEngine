@@ -6,8 +6,8 @@
 #include <thread>
 #include <set>
 
-#include "Cacao/Script.hpp"
-#include "Cacao/TickController.hpp"
+#include "Cacao/World/Script.hpp"
+#include "Cacao/Core/TickController.hpp"
 
 #define TPS_AVG_WINDOW 5
 

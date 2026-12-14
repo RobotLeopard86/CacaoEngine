@@ -1,6 +1,6 @@
-#include "Cacao/CodeRegistry.hpp"
-#include "Cacao/Actor.hpp"
-#include "Cacao/Exceptions.hpp"
+#include "Cacao/Core/CodeRegistry.hpp"
+#include "Cacao/World/Actor.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 #include "SingletonGet.hpp"
 
 #include <memory>

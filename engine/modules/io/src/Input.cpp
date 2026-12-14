@@ -1,11 +1,11 @@
-#include "Cacao/Input.hpp"
-#include "Cacao/Event.hpp"
-#include "Cacao/EventManager.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Log.hpp"
+#include "Cacao/IO/Input.hpp"
+#include "Cacao/Core/Event.hpp"
+#include "Cacao/Core/EventManager.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Core/Log.hpp"
 #include "SingletonGet.hpp"
 #include "ImplAccessor.hpp"
-#include "impl/Input.hpp"
+#include "Input.impl.hpp"
 
 #include <unordered_map>
 

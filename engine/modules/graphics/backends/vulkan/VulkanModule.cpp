@@ -1,13 +1,13 @@
 #include "VulkanModule.hpp"
-#include "Cacao/EventManager.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Log.hpp"
-#include "Cacao/PAL.hpp"
+#include "Cacao/Core/EventManager.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Core/Log.hpp"
+#include "Cacao/Core/PAL.hpp"
 #include "ImplAccessor.hpp"
 #include "SafeGetenv.hpp"
 
 #ifdef __linux__
-#include "impl/Window.hpp"
+#include "Window.impl.hpp"
 #endif
 
 #include <memory>

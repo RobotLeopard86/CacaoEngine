@@ -1,8 +1,8 @@
-#include "Cacao/GPU.hpp"
-#include "Cacao/EventManager.hpp"
-#include "Cacao/Exceptions.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/Core/EventManager.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 #include "VulkanModule.hpp"
-#include "impl/GPUManager.hpp"
+#include "GPUManager.impl.hpp"
 
 #include <future>
 #include <mutex>

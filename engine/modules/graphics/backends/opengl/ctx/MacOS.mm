@@ -1,7 +1,7 @@
 #include "ImplAccessor.hpp"
 #import "MacOSTypes.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/EventManager.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Core/EventManager.hpp"
 #include "Context.hpp"
 
 #include <AppKit/AppKit.h>

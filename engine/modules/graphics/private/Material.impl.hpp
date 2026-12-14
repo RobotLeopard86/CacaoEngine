@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Cacao/GPU.hpp"
-#include "Cacao/Material.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/Graphics/Material.hpp"
 
 #include <unordered_map>
 

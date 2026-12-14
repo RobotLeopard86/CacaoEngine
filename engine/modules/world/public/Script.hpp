@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Actor.hpp"
+#include "Cacao/World/Actor.hpp"
 #include "DllHelper.hpp"
 
 namespace Cacao {

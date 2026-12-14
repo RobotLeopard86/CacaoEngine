@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Cacao/Mesh.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
 
 #include <optional>
 

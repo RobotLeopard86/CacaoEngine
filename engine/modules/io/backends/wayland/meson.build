@@ -21,3 +21,4 @@ xdg_output_dep = declare_dependency(sources: xdg_output_h)
 module_src += files('WaylandTypes.hpp', 'WaylandWindow.cpp')
 module_src += xdg_output
 module_deps += [wayland_client, xkbcommon_dep, libdecor_dep, desktopsettings, xdg_output_dep]
+module_private += files('WaylandTypes.hpp')

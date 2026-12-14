@@ -1,12 +1,12 @@
-#include "Cacao/TickController.hpp"
-#include "Cacao/Actor.hpp"
-#include "Cacao/Engine.hpp"
-#include "Cacao/GPU.hpp"
-#include "Cacao/WorldManager.hpp"
-#include "Cacao/Script.hpp"
-#include "Cacao/Input.hpp"
+#include "Cacao/Core/TickController.hpp"
+#include "Cacao/World/Actor.hpp"
+#include "Cacao/Core/Engine.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/World/WorldManager.hpp"
+#include "Cacao/World/Script.hpp"
+#include "Cacao/IO/Input.hpp"
 #include "SingletonGet.hpp"
-#include "impl/TickController.hpp"
+#include "TickController.impl.hpp"
 #include "cacaoengine.astra.hpp"//To complete type definitions for reflectable types
 
 #include <atomic>

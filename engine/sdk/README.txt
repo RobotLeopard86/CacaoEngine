@@ -1,1 +1,0 @@
-This directory exists in the source tree so that, when its build tree counterpart is generated, it can be included by Meson.

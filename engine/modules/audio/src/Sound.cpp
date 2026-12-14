@@ -1,8 +1,8 @@
-#include "Cacao/Sound.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/AudioManager.hpp"
-#include "impl/Sound.hpp"
-#include "impl/ResourceManager.hpp"
+#include "Cacao/Audio/Sound.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Audio/AudioManager.hpp"
+#include "Sound.impl.hpp"
+#include "ResourceManager.impl.hpp"
 #include "ImplAccessor.hpp"
 
 #include "Bytestream.hpp"

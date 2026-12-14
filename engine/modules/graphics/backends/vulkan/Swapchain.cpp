@@ -1,6 +1,6 @@
 #include "VulkanModule.hpp"
-#include "Cacao/Window.hpp"
-#include "Cacao/Exceptions.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 #include "vulkan/vulkan.hpp"
 #include "vulkan/vulkan_core.h"
 #include "vulkan/vulkan_enums.hpp"

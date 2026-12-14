@@ -1,8 +1,8 @@
-#include "Cacao/Mesh.hpp"
-#include "Cacao/PAL.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "impl/Mesh.hpp"
-#include "impl/ResourceManager.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
+#include "Cacao/Core/PAL.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Mesh.impl.hpp"
+#include "ResourceManager.impl.hpp"
 #include "ImplAccessor.hpp"
 #include "PALConfigurables.hpp"
 

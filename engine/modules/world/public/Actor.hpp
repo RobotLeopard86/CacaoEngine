@@ -1,8 +1,8 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Transform.hpp"
-#include "Exceptions.hpp"
+#include "Cacao/World/Transform.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 
 #include <cstdint>
 #include <memory>

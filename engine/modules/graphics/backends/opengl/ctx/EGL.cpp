@@ -1,7 +1,7 @@
 #include "../Context.hpp"
-#include "Cacao/EventConsumer.hpp"
-#include "Cacao/EventManager.hpp"
-#include "Cacao/Exceptions.hpp"
+#include "Cacao/Core/EventConsumer.hpp"
+#include "Cacao/Core/EventManager.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 #include "ImplAccessor.hpp"
 #include "RenderDoc.hpp"
 

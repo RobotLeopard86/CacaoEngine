@@ -1,7 +1,7 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Actor.hpp"
+#include "Cacao/World/Actor.hpp"
 
 #include <functional>
 #include <memory>

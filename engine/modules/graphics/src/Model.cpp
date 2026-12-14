@@ -1,9 +1,9 @@
-#include "Cacao/Model.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Mesh.hpp"
+#include "Cacao/Graphics/Model.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
 #include "assimp/material.h"
 #include "assimp/vector3.h"
-#include "impl/ResourceManager.hpp"
+#include "ResourceManager.impl.hpp"
 #include "ImplAccessor.hpp"
 
 #include "assimp/Importer.hpp"

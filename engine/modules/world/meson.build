@@ -12,6 +12,10 @@ module_private += files(
 	'private' / 'World.impl.hpp'
 )
 
+module_deps = [
+	yaml_cpp
+]
+
 module_public += files(
     'public' / 'Actor.hpp',
 	'public' / 'Camera.hpp',

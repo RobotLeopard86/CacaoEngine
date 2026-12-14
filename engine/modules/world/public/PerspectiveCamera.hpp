@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Camera.hpp"
+#include "Cacao/World/Camera.hpp"
 #include "DllHelper.hpp"
 
 #include "glm/glm.hpp"

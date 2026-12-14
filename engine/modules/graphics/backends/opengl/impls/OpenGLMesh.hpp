@@ -1,6 +1,6 @@
 #pragma once
 
-#include "impl/Mesh.hpp"
+#include "Mesh.impl.hpp"
 
 #include "glad/gl.h"
 

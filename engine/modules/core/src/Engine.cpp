@@ -1,22 +1,22 @@
-#include "Cacao/Engine.hpp"
-#include "Cacao/Actor.hpp"
-#include "Cacao/CodeRegistry.hpp"
-#include "Cacao/GPU.hpp"
-#include "Cacao/Log.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/AudioManager.hpp"
-#include "Cacao/EventManager.hpp"
-#include "Cacao/MeshRenderer.hpp"
-#include "Cacao/AudioPlayer.hpp"
-#include "Cacao/Resource.hpp"
-#include "Cacao/TickController.hpp"
-#include "Cacao/Window.hpp"
-#include "Cacao/PAL.hpp"
-#include "Freetype.hpp"
+#include "Cacao/Core/Engine.hpp"
+#include "Cacao/World/Actor.hpp"
+#include "Cacao/Core/CodeRegistry.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/Core/Log.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Audio/AudioManager.hpp"
+#include "Cacao/Core/EventManager.hpp"
+#include "Cacao/Graphics/MeshRenderer.hpp"
+#include "Cacao/Audio/AudioPlayer.hpp"
+#include "Cacao/Core/Resource.hpp"
+#include "Cacao/Core/TickController.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Cacao/Core/PAL.hpp"
 #include "SingletonGet.hpp"
 #include "ImplAccessor.hpp"
-#include "impl/PAL.hpp"
-#include "impl/ResourceManager.hpp"
+#include "PAL.impl.hpp"
+#include "GPUManager.impl.hpp"
+#include "ResourceManager.impl.hpp"
 #include "RenderDoc.hpp"
 
 
@@ -78,10 +78,6 @@ namespace Cacao {
 		//Initialize audio
 		Logger::Engine(Logger::Level::Trace) << "Initializing audio system...";
 		AudioManager::Get().Initialize();
-
-		//Initialize text renderer
-		Logger::Engine(Logger::Level::Trace) << "Initializing text renderer...";
-		Check<ExternalException>(FT_Init_FreeType(&freeType) == FT_Err_Ok, "Failed to initialize text renderer!");
 
 		//Done with stage
 		Logger::Engine(Logger::Level::Info) << "Core initialization complete.";
@@ -292,10 +288,6 @@ namespace Cacao {
 
 	void Engine::CoreShutdown() {
 		Check<BadStateException>(state == State::Alive, "Engine must be in alive state to run core shutdown!");
-
-		//Shutdown text renderer
-		Logger::Engine(Logger::Level::Trace) << "Shutting down text renderer...";
-		Check<ExternalException>(FT_Done_FreeType(freeType) == FT_Err_Ok, "Failed to shut down text renderer!");
 
 		//Terminate audio
 		Logger::Engine(Logger::Level::Trace) << "Terminating audio system...";

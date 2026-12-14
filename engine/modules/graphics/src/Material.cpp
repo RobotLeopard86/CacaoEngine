@@ -1,8 +1,8 @@
-#include "Cacao/Material.hpp"
-#include "Cacao/PAL.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "impl/Material.hpp"
-#include "impl/ResourceManager.hpp"
+#include "Cacao/Graphics/Material.hpp"
+#include "Cacao/Core/PAL.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Material.impl.hpp"
+#include "ResourceManager.impl.hpp"
 #include "ImplAccessor.hpp"
 #include "PALConfigurables.hpp"
 

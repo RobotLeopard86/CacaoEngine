@@ -1,6 +1,6 @@
 #include "VulkanShader.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "VulkanModule.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "../VulkanModule.hpp"
 #include "Targetgen.hpp"
 
 #include "libcacaoasset.hpp"

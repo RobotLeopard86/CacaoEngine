@@ -1,10 +1,10 @@
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Input.hpp"
-#include "Cacao/Log.hpp"
-#include "Cacao/Window.hpp"
-#include "Cacao/Engine.hpp"
-#include "Cacao/EventManager.hpp"
-#include "Cacao/PAL.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/IO/Input.hpp"
+#include "Cacao/Core/Log.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Cacao/Core/Engine.hpp"
+#include "Cacao/Core/EventManager.hpp"
+#include "Cacao/Core/PAL.hpp"
 #include "X11Types.hpp"
 
 #include <memory>

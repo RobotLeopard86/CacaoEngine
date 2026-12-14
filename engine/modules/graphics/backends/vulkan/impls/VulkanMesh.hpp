@@ -1,8 +1,8 @@
 #pragma once
 
-#include "impl/Mesh.hpp"
+#include "Mesh.impl.hpp"
 
-#include "VulkanModule.hpp"
+#include "../VulkanModule.hpp"
 
 namespace Cacao {
 	class VulkanMeshImpl : public Mesh::Impl {

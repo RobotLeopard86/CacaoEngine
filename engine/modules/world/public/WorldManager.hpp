@@ -1,7 +1,7 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "World.hpp"
+#include "Cacao/World/World.hpp"
 
 #include <memory>
 

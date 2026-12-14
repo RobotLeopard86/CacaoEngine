@@ -1,7 +1,7 @@
 #include "CLI11.hpp"
-#include "Cacao/Engine.hpp"
-#include "Cacao/Identity.hpp"
-#include "Cacao/Log.hpp"
+#include "Cacao/Core/Engine.hpp"
+#include "Cacao/Core/Identity.hpp"
+#include "Cacao/Core/Log.hpp"
 #include "yaml-cpp/node/parse.h"
 #include "yaml-cpp/yaml.h"
 
@@ -12,7 +12,7 @@
 #include "Host.hpp"
 
 #include "astra/yaml.hpp"
-#include "cacaohost.astra.hpp"// IWYU pragma: keep
+#include "cacaogamehost.astra.hpp"// IWYU pragma: keep
 
 void panic(const std::string& err, const std::string& hint) {
 	std::cerr << "\x1b[1;91mERROR: \x1b[0m" << err << "!\n"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Cacao/Sound.hpp"
+#include "Cacao/Audio/Sound.hpp"
 
 #include "AL/al.h"
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "impl/Material.hpp"
+#include "Material.impl.hpp"
 
-#include "VulkanModule.hpp"
+#include "../VulkanModule.hpp"
 
 namespace Cacao {
 	class VulkanMaterialImpl : public Material::Impl {

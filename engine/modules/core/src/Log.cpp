@@ -1,5 +1,5 @@
-#include "Cacao/Log.hpp"
-#include "Cacao/Engine.hpp"
+#include "Cacao/Core/Log.hpp"
+#include "Cacao/Core/Engine.hpp"
 #include "SingletonGet.hpp"
 
 #include "spdlog/sinks/stdout_color_sinks.h"

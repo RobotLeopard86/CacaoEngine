@@ -1,14 +1,14 @@
 #include "Bytestream.hpp"
-#include "Cacao/Cubemap.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Material.hpp"
-#include "Cacao/Model.hpp"
-#include "Cacao/Resource.hpp"
-#include "Cacao/ResourceManager.hpp"
-#include "Cacao/Shader.hpp"
-#include "Cacao/Sound.hpp"
-#include "Cacao/Tex2D.hpp"
-#include "Cacao/World.hpp"
+#include "Cacao/Graphics/Cubemap.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Graphics/Material.hpp"
+#include "Cacao/Graphics/Model.hpp"
+#include "Cacao/Core/Resource.hpp"
+#include "Cacao/Core/ResourceManager.hpp"
+#include "Cacao/Graphics/Shader.hpp"
+#include "Cacao/Audio/Sound.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
+#include "Cacao/World/World.hpp"
 
 #include "libcacaoasset.hpp"
 #include "libcacaoimage.hpp"
@@ -87,7 +87,7 @@ void CfgLoader() {
 
 libcacaoasset::AssetPack& RTLoader::GetPackForResource(const std::string& resource) {
 	//Find what pack we need
-	std::string pack = rt.resourceScan[resource];
+	std::string pack = host.resourceScan[resource];
 
 	//Close packs for which all resources are loaded (unless we want a resource from it)
 	for(auto it = loadedPacks.begin(); it != loadedPacks.end();) {
@@ -110,10 +110,10 @@ libcacaoasset::AssetPack& RTLoader::GetPackForResource(const std::string& resour
 
 template<>
 std::unique_ptr<libcacaoasset::World> RTLoader::FetchData<World>(const std::string& addr) {
-	Check<NonexistentValueException>(rt.worldScan.contains(addr), "Cannot load a nonexistent world!");
+	Check<NonexistentValueException>(host.worldScan.contains(addr), "Cannot load a nonexistent world!");
 
 	//Open file stream
-	std::ifstream* ifs = new std::ifstream(rt.worldScan[addr], std::ios::binary);
+	std::ifstream* ifs = new std::ifstream(host.worldScan[addr], std::ios::binary);
 	Check<IOException>(ifs && ifs->is_open(), "Failed to open world file stream!");
 
 	//Decode world and return (pointer will be freed by DecodeWorld)
@@ -132,7 +132,7 @@ std::shared_ptr<World> RTLoader::CreateResource<World>(const std::string& addr, 
 
 template<>
 std::unique_ptr<libcacaoasset::Cubemap> RTLoader::FetchData<Cubemap>(const std::string& addr) {
-	Check<NonexistentValueException>(rt.resourceScan.contains(addr), "Cannot load a nonexistent cubemap!");
+	Check<NonexistentValueException>(host.resourceScan.contains(addr), "Cannot load a nonexistent cubemap!");
 
 	//Open asset pack and get resource
 	libcacaoasset::AssetPack& pak = GetPackForResource(addr);
@@ -188,7 +188,7 @@ std::shared_ptr<Cubemap> RTLoader::CreateResource<Cubemap>(const std::string& ad
 
 template<>
 std::unique_ptr<libcacaoasset::Shader> RTLoader::FetchData<Shader>(const std::string& addr) {
-	Check<NonexistentValueException>(rt.resourceScan.contains(addr), "Cannot load a nonexistent shader!");
+	Check<NonexistentValueException>(host.resourceScan.contains(addr), "Cannot load a nonexistent shader!");
 
 	//Open asset pack and get resource
 	libcacaoasset::AssetPack& pak = GetPackForResource(addr);
@@ -216,7 +216,7 @@ std::shared_ptr<Shader> RTLoader::CreateResource<Shader>(const std::string& addr
 
 template<>
 std::unique_ptr<std::vector<unsigned char>> RTLoader::FetchData<Tex2D>(const std::string& addr) {
-	Check<NonexistentValueException>(rt.resourceScan.contains(addr), "Cannot load a nonexistent 2D texture!");
+	Check<NonexistentValueException>(host.resourceScan.contains(addr), "Cannot load a nonexistent 2D texture!");
 
 	//Open asset pack and get resource
 	libcacaoasset::AssetPack& pak = GetPackForResource(addr);
@@ -237,7 +237,7 @@ std::shared_ptr<Tex2D> RTLoader::CreateResource<Tex2D>(const std::string& addr, 
 
 template<>
 std::unique_ptr<std::vector<char>> RTLoader::FetchData<Sound>(const std::string& addr) {
-	Check<NonexistentValueException>(rt.resourceScan.contains(addr), "Cannot load a nonexistent sound!");
+	Check<NonexistentValueException>(host.resourceScan.contains(addr), "Cannot load a nonexistent sound!");
 
 	//Open asset pack and get resource
 	libcacaoasset::AssetPack& pak = GetPackForResource(addr);
@@ -260,7 +260,7 @@ std::shared_ptr<Sound> RTLoader::CreateResource<Sound>(const std::string& addr, 
 
 template<>
 std::unique_ptr<std::vector<unsigned char>> RTLoader::FetchData<Model>(const std::string& addr) {
-	Check<NonexistentValueException>(rt.resourceScan.contains(addr), "Cannot load a nonexistent model!");
+	Check<NonexistentValueException>(host.resourceScan.contains(addr), "Cannot load a nonexistent model!");
 
 	//Open asset pack and get resource
 	libcacaoasset::AssetPack& pak = GetPackForResource(addr);
@@ -277,7 +277,7 @@ std::shared_ptr<Model> RTLoader::CreateResource<Model>(const std::string& addr, 
 
 template<>
 std::unique_ptr<std::vector<unsigned char>> RTLoader::FetchData<BlobResource>(const std::string& addr) {
-	Check<NonexistentValueException>(rt.resourceScan.contains(addr), "Cannot load a nonexistent blob resource!");
+	Check<NonexistentValueException>(host.resourceScan.contains(addr), "Cannot load a nonexistent blob resource!");
 
 	//Open asset pack and get resource
 	libcacaoasset::AssetPack& pak = GetPackForResource(addr);
@@ -294,7 +294,7 @@ std::shared_ptr<BlobResource> RTLoader::CreateResource<BlobResource>(const std::
 
 template<>
 std::unique_ptr<libcacaoasset::Material> RTLoader::FetchData<Material>(const std::string& addr) {
-	Check<NonexistentValueException>(rt.resourceScan.contains(addr), "Cannot load a nonexistent material!");
+	Check<NonexistentValueException>(host.resourceScan.contains(addr), "Cannot load a nonexistent material!");
 
 	//Open asset pack and get resource
 	libcacaoasset::AssetPack& pak = GetPackForResource(addr);

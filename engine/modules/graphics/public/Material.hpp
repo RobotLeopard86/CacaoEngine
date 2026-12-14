@@ -1,11 +1,11 @@
 #pragma once
 
-#include "Cacao/Exceptions.hpp"
-#include "Cubemap.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Graphics/Cubemap.hpp"
 #include "DllHelper.hpp"
-#include "Resource.hpp"
-#include "Shader.hpp"
-#include "Tex2D.hpp"
+#include "Cacao/Core/Resource.hpp"
+#include "Cacao/Graphics/Shader.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
 
 #include "libcacaoasset.hpp"
 

@@ -1,8 +1,9 @@
 #pragma once
 
-#include "Cacao/GPU.hpp"
-#include "Cacao/Material.hpp"
-#include "impl/PAL.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/Graphics/Material.hpp"
+#include "PAL.impl.hpp"
+#include "GPUManager.impl.hpp"
 #include "BackendCommon.hpp"
 
 #ifdef __linux__

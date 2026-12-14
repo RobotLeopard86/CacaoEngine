@@ -1,8 +1,8 @@
-#include "Cacao/Tex2D.hpp"
-#include "Cacao/PAL.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "impl/Tex2D.hpp"
-#include "impl/ResourceManager.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
+#include "Cacao/Core/PAL.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Tex2D.impl.hpp"
+#include "ResourceManager.impl.hpp"
 #include "ImplAccessor.hpp"
 #include "PALConfigurables.hpp"
 

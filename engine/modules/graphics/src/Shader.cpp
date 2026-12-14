@@ -1,8 +1,8 @@
-#include "Cacao/Shader.hpp"
-#include "Cacao/PAL.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "impl/Shader.hpp"
-#include "impl/ResourceManager.hpp"
+#include "Cacao/Graphics/Shader.hpp"
+#include "Cacao/Core/PAL.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Shader.impl.hpp"
+#include "ResourceManager.impl.hpp"
 #include "ImplAccessor.hpp"
 #include "PALConfigurables.hpp"
 

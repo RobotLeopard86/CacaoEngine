@@ -3,8 +3,8 @@
 #include <unordered_map>
 #include <vector>
 
-#include "Event.hpp"
-#include "EventConsumer.hpp"
+#include "Cacao/Core/Event.hpp"
+#include "Cacao/Core/EventConsumer.hpp"
 #include "DllHelper.hpp"
 
 namespace Cacao {

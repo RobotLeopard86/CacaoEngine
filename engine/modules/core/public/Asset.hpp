@@ -1,7 +1,7 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Resource.hpp"
+#include "Cacao/Core/Resource.hpp"
 
 namespace Cacao {
 	/**

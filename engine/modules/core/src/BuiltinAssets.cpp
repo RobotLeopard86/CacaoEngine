@@ -6,10 +6,10 @@
 //
 //===============================================
 
-#include "Cacao/ResourceManager.hpp"
-#include "impl/Mesh.hpp"
-#include "impl/Shader.hpp"
-#include "impl/ResourceManager.hpp"
+#include "Cacao/Core/ResourceManager.hpp"
+#include "Mesh.impl.hpp"
+#include "Shader.impl.hpp"
+#include "ResourceManager.impl.hpp"
 #include "ImplAccessor.hpp"
 
 #include <array>

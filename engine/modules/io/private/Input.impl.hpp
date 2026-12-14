@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Cacao/Input.hpp"
-#include "Cacao/EventConsumer.hpp"
+#include "Cacao/IO/Input.hpp"
+#include "Cacao/Core/EventConsumer.hpp"
 
 #include <unordered_map>
 

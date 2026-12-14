@@ -1,7 +1,7 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Asset.hpp"
+#include "Cacao/Core/Asset.hpp"
 
 #include <memory>
 #include <vector>

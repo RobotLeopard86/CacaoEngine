@@ -1,9 +1,9 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Resource.hpp"
-#include "Tex2D.hpp"
-#include "Mesh.hpp"
+#include "Cacao/Core/Resource.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
 
 namespace Cacao {
 	/**

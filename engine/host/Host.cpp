@@ -1,7 +1,7 @@
-#include "Cacao/CodeRegistry.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Log.hpp"
-#include "Cacao/WorldManager.hpp"
+#include "Cacao/Core/CodeRegistry.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Core/Log.hpp"
+#include "Cacao/World/WorldManager.hpp"
 #include "Host.hpp"
 #include "abi/ABI.hpp"
 
@@ -161,7 +161,7 @@ void GameHost::LoadGame() {
 	Logger::Host(Logger::Level::Trace) << "Preparing to run...";
 
 	//Load and activate initial world
-	WorldManager::Get().SetActiveWorld(rt.cacaospec.startupWorld);
+	WorldManager::Get().SetActiveWorld(host.cacaospec.startupWorld);
 }
 
 void GameHost::Cleanup() {

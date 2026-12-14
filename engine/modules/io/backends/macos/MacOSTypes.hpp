@@ -5,8 +5,8 @@
 #import <Cocoa/Cocoa.h>
 #import <GameController/GameController.h>
 
-#include "Cacao/Window.hpp"
-#include "impl/Window.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Window.impl.hpp"
 
 using namespace Cacao;
 

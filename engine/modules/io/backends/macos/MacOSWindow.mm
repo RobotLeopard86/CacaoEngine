@@ -1,13 +1,13 @@
-#include "Cacao/Event.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Input.hpp"
-#include "Cacao/Log.hpp"
-#include "Cacao/Window.hpp"
-#include "Cacao/PAL.hpp"
-#include "Cacao/EventManager.hpp"
+#include "Cacao/Core/Event.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/IO/Input.hpp"
+#include "Cacao/Core/Log.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Cacao/Core/PAL.hpp"
+#include "Cacao/Core/EventManager.hpp"
 #include "ImplAccessor.hpp"
 #import "MacOSTypes.hpp"
-#include "impl/GPUManager.hpp"
+#include "GPUManager.impl.hpp"
 
 #include <AppKit/AppKit.h>
 #include <GameController/GCKeyCodes.h>

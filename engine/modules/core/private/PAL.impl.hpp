@@ -4,17 +4,17 @@
 #include <unordered_map>
 #include <functional>
 
-#include "Cacao/Material.hpp"
+#include "Cacao/Graphics/Material.hpp"
 #include "DllHelper.hpp"
-#include "Cacao/GPU.hpp"
-#include "Cacao/PAL.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/Core/PAL.hpp"
 
-#include "Mesh.hpp"
-#include "Tex2D.hpp"
-#include "Cubemap.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
+#include "Cacao/Graphics/Cubemap.hpp"
 #include "GPUManager.hpp"
-#include "Shader.hpp"
-#include "Material.hpp"
+#include "Cacao/Graphics/Shader.hpp"
+#include "Cacao/Graphics/Material.hpp"
 
 namespace Cacao {
 	class CACAO_API PALModule {

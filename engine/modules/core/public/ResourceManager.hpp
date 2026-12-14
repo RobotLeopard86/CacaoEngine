@@ -1,18 +1,18 @@
 #pragma once
 
-#include "Asset.hpp"
-#include "Cubemap.hpp"
-#include "Model.hpp"
-#include "World.hpp"
-#include "Material.hpp"
-#include "Sound.hpp"
-#include "Tex2D.hpp"
-#include "Exceptions.hpp"
+#include "Cacao/Core/Asset.hpp"
+#include "Cacao/Graphics/Cubemap.hpp"
+#include "Cacao/Graphics/Model.hpp"
+#include "Cacao/World/World.hpp"
+#include "Cacao/Graphics/Material.hpp"
+#include "Cacao/Audio/Sound.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 #include "DllHelper.hpp"
-#include "Resource.hpp"
-#include "Engine.hpp"
-#include "Shader.hpp"
-#include "Mesh.hpp"
+#include "Cacao/Core/Resource.hpp"
+#include "Cacao/Core/Engine.hpp"
+#include "Cacao/Graphics/Shader.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
 
 #include <exception>
 #include <memory>

@@ -1,6 +1,6 @@
 #include "OpenGLMesh.hpp"
-#include "Cacao/GPU.hpp"
-#include "OpenGLModule.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "../OpenGLModule.hpp"
 #include "CommandBufferCast.hpp"
 
 namespace Cacao {

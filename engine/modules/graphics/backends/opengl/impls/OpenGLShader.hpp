@@ -1,7 +1,7 @@
 #pragma once
 
-#include "OpenGLModule.hpp"
-#include "impl/Shader.hpp"
+#include "../OpenGLModule.hpp"
+#include "Shader.impl.hpp"
 
 #include "glad/gl.h"
 

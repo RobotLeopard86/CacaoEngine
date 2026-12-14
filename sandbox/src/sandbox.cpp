@@ -1,4 +1,4 @@
-#include "Cacao/CodeRegistry.hpp"
+#include "Cacao/Core/CodeRegistry.hpp"
 
 #include "rotator.hpp"
 #include "selfspinner.hpp"

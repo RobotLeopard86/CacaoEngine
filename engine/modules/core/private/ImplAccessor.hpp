@@ -1,19 +1,19 @@
 #pragma once
 
-#include "Cacao/GPU.hpp"
-#include "Cacao/Window.hpp"
-#include "Cacao/ResourceManager.hpp"
-#include "Cacao/PAL.hpp"
-#include "Cacao/Sound.hpp"
-#include "Cacao/Mesh.hpp"
-#include "Cacao/Tex2D.hpp"
-#include "Cacao/Cubemap.hpp"
-#include "Cacao/Model.hpp"
-#include "Cacao/Input.hpp"
-#include "Cacao/TickController.hpp"
-#include "Cacao/Shader.hpp"
-#include "Cacao/Material.hpp"
-#include "Cacao/World.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Cacao/Core/ResourceManager.hpp"
+#include "Cacao/Core/PAL.hpp"
+#include "Cacao/Audio/Sound.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
+#include "Cacao/Graphics/Cubemap.hpp"
+#include "Cacao/Graphics/Model.hpp"
+#include "Cacao/IO/Input.hpp"
+#include "Cacao/Core/TickController.hpp"
+#include "Cacao/Graphics/Shader.hpp"
+#include "Cacao/Graphics/Material.hpp"
+#include "Cacao/World/World.hpp"
 
 #define IMPL(tp, ...) ImplAccessor::Get().Get##tp(__VA_ARGS__)
 #define RES_IMPL(tp, backend, var) static_cast<backend##tp##Impl&>(IMPL(tp, var))

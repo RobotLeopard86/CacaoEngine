@@ -1,9 +1,9 @@
 #include "OpenGLModule.hpp"
-#include "Cacao/GPU.hpp"
-#include "Cacao/Log.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/Core/Log.hpp"
 #include "Context.hpp"
-#include "Cacao/Window.hpp"
-#include "Cacao/PAL.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Cacao/Core/PAL.hpp"
 #include "ImplAccessor.hpp"
 
 #include "glad/gl.h"

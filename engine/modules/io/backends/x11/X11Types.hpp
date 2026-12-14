@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Cacao/Window.hpp"
-#include "impl/Window.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Window.impl.hpp"
 
 #include <xcb/xcb.h>
 #include <xcb/xcb_keysyms.h>

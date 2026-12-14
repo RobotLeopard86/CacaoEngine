@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Cacao/Shader.hpp"
+#include "Cacao/Graphics/Shader.hpp"
 
 namespace Cacao {
 	class Shader::Impl {

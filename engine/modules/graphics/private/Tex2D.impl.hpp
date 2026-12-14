@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Cacao/Tex2D.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
 
 namespace Cacao {
 	class Tex2D::Impl {

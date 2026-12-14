@@ -1,7 +1,7 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Log.hpp"
+#include "Cacao/Core/Log.hpp"
 
 #include <functional>
 #include <string>

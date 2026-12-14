@@ -1,7 +1,7 @@
 #include "VulkanCubemap.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/GPU.hpp"
-#include "VulkanModule.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "../VulkanModule.hpp"
 #include "CommandBufferCast.hpp"
 
 namespace Cacao {

@@ -1,5 +1,5 @@
-#include "Cacao/EventManager.hpp"
-#include "Cacao/Exceptions.hpp"
+#include "Cacao/Core/EventManager.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 #include "SingletonGet.hpp"
 
 #include <stdexcept>

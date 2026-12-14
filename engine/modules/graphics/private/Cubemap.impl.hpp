@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Cacao/Cubemap.hpp"
+#include "Cacao/Graphics/Cubemap.hpp"
 
 #include <optional>
 

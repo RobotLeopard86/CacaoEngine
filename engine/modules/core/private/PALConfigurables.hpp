@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Cacao/PAL.hpp"
-#include "Cacao/Mesh.hpp"
-#include "Cacao/Tex2D.hpp"
-#include "Cacao/Cubemap.hpp"
-#include "Cacao/GPU.hpp"
-#include "Cacao/Shader.hpp"
-#include "Cacao/Material.hpp"
+#include "Cacao/Core/PAL.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
+#include "Cacao/Graphics/Tex2D.hpp"
+#include "Cacao/Graphics/Cubemap.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/Graphics/Shader.hpp"
+#include "Cacao/Graphics/Material.hpp"
 
 namespace Cacao {
 	template<>

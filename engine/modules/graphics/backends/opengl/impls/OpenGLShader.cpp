@@ -1,7 +1,7 @@
 #include "OpenGLShader.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/GPU.hpp"
-#include "OpenGLModule.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "../OpenGLModule.hpp"
 #include "CommandBufferCast.hpp"
 #include "Targetgen.hpp"
 

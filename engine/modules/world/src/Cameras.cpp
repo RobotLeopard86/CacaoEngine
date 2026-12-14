@@ -1,6 +1,6 @@
-#include "Cacao/PerspectiveCamera.hpp"
-#include "Cacao/OrthographicCamera.hpp"
-#include "Cacao/Window.hpp"
+#include "Cacao/World/PerspectiveCamera.hpp"
+#include "Cacao/World/OrthographicCamera.hpp"
+#include "Cacao/IO/Window.hpp"
 
 #include "glm/ext/matrix_clip_space.hpp"
 #include "glm/gtc/matrix_transform.hpp"

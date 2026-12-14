@@ -1,6 +1,6 @@
 #pragma once
 
-#include "impl/Cubemap.hpp"
+#include "Cubemap.impl.hpp"
 
 #include "glad/gl.h"
 

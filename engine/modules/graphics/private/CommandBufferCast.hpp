@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Cacao/GPU.hpp"
+#include "Cacao/Graphics/GPU.hpp"
 #include <type_traits>
 
 template<typename D>

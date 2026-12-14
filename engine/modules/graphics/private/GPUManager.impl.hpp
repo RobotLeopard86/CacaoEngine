@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Cacao/GPU.hpp"
-#include "Cacao/MeshRenderer.hpp"
+#include "Cacao/Graphics/GPU.hpp"
+#include "Cacao/Graphics/MeshRenderer.hpp"
 
 #include <thread>
 #include <atomic>

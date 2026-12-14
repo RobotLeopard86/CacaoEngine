@@ -1,10 +1,10 @@
 //This file is for things that are small enough not to warrant their own file so they go here instead
 
-#include "Cacao/Mesh.hpp"
-#include "Cacao/MeshRenderer.hpp"
-#include "Cacao/Script.hpp"
-#include "impl/GPUManager.hpp"
-#include "impl/TickController.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
+#include "Cacao/Graphics/MeshRenderer.hpp"
+#include "Cacao/World/Script.hpp"
+#include "GPUManager.impl.hpp"
+#include "TickController.impl.hpp"
 #include "ImplAccessor.hpp"
 #include "SingletonGet.hpp"
 

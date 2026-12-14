@@ -4,10 +4,10 @@
 #include <memory>
 
 #include "DllHelper.hpp"
-#include "Camera.hpp"
-#include "Material.hpp"
-#include "Mesh.hpp"
-#include "Transform.hpp"
+#include "Cacao/World/Camera.hpp"
+#include "Cacao/Graphics/Material.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
+#include "Cacao/World/Transform.hpp"
 
 #include "glm/glm.hpp"
 #include "libcacaoasset.hpp"

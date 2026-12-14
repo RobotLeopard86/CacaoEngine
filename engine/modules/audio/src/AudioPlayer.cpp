@@ -1,9 +1,9 @@
-#include "Cacao/AudioPlayer.hpp"
-#include "Cacao/AudioManager.hpp"
-#include "Cacao/Exceptions.hpp"
+#include "Cacao/Audio/AudioPlayer.hpp"
+#include "Cacao/Audio/AudioManager.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 #include "ImplAccessor.hpp"
-#include "impl/Sound.hpp"
-#include "impl/AudioPlayer.hpp"
+#include "Sound.impl.hpp"
+#include "AudioPlayer.impl.hpp"
 #include "cacaoengine.astra.hpp"//To complete type definitions for reflectable types
 
 #include "AL/al.h"

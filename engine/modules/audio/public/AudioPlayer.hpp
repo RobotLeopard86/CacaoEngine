@@ -1,8 +1,8 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Actor.hpp"
-#include "Sound.hpp"
+#include "Cacao/World/Actor.hpp"
+#include "Cacao/Audio/Sound.hpp"
 
 namespace Cacao {
 	class CACAO_API ASTRA_REFLECT AudioPlayer final : public Component {

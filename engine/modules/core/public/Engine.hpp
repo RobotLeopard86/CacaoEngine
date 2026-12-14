@@ -9,9 +9,9 @@
 #include <queue>
 #include <functional>
 
-#include "Exceptions.hpp"
+#include "Cacao/Core/Exceptions.hpp"
 #include "DllHelper.hpp"
-#include "Identity.hpp"
+#include "Cacao/Core/Identity.hpp"
 
 #include "exathread.hpp"
 

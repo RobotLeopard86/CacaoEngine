@@ -7,8 +7,8 @@
 
 #include <string>
 
-#include "Cacao/Window.hpp"
-#include "impl/Window.hpp"
+#include "Cacao/IO/Window.hpp"
+#include "Window.impl.hpp"
 
 namespace Cacao {
 	class Win32WindowImpl : public Window::Impl {

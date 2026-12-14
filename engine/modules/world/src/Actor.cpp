@@ -1,8 +1,8 @@
-#include "Cacao/Actor.hpp"
-#include "Cacao/CodeRegistry.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/World.hpp"
-#include "impl/World.hpp"
+#include "Cacao/World/Actor.hpp"
+#include "Cacao/Core/CodeRegistry.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/World/World.hpp"
+#include "World.impl.hpp"
 #include "ImplAccessor.hpp"
 
 #include "crossguid/guid.hpp"

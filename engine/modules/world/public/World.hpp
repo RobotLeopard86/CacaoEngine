@@ -1,10 +1,10 @@
 #pragma once
 
-#include "Cubemap.hpp"
+#include "Cacao/Graphics/Cubemap.hpp"
 #include "DllHelper.hpp"
-#include "Camera.hpp"
-#include "Actor.hpp"
-#include "Resource.hpp"
+#include "Cacao/World/Camera.hpp"
+#include "Cacao/World/Actor.hpp"
+#include "Cacao/Core/Resource.hpp"
 
 #include "libcacaoasset.hpp"
 

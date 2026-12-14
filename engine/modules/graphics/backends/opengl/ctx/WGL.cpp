@@ -1,6 +1,6 @@
 #include "../Context.hpp"
-#include "Cacao/Exceptions.hpp"
-#include "Cacao/Log.hpp"
+#include "Cacao/Core/Exceptions.hpp"
+#include "Cacao/Core/Log.hpp"
 #include "ImplAccessor.hpp"
 #include "Win32Types.hpp"
 

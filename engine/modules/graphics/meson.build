@@ -20,7 +20,9 @@ module_src += files(
 module_deps += [
 	assimp_dep,
 	mikktspace_dep,
-	image_dep
+	image_dep,
+	slang_dep,
+	spirv_cross
 ]
 
 module_private += files(

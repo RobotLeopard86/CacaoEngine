@@ -10,7 +10,7 @@ dynalo_dep = subproject('dynalo', required: true).get_variable('dynalo_dep')
 # Reflection
 gamehost_reflection = custom_target('cacaogamehost.astra.hpp', output: 'cacaogamehost.astra.hpp',
 	input: ['Host.hpp'], console: true, command: [astra.get_variable('astra_generator'), '-c', meson.global_build_root(), '-o',
-	meson.current_build_dir(), '-n', 'cacaogamehost', '-s', engine_reflection[0].full_path().replace('hpp', 'json'), '@INPUT@'], depends: engine_reflection)
+	meson.current_build_dir(), '-n', 'cacaogamehost', '-b', meson.current_source_dir(), '-s', engine_reflection[0].full_path().replace('hpp', 'json'), '@INPUT@'], depends: engine_reflection)
 
 # Cacao game host
 rpath = host_machine.system() == 'darwin' ? '@executable_path' : '$ORIGIN'

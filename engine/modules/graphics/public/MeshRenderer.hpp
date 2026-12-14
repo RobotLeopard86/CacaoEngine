@@ -1,9 +1,9 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Mesh.hpp"
-#include "Material.hpp"
-#include "Actor.hpp"
+#include "Cacao/Graphics/Mesh.hpp"
+#include "Cacao/Graphics/Material.hpp"
+#include "Cacao/World/Actor.hpp"
 
 namespace Cacao {
 	class CACAO_API ASTRA_REFLECT MeshRenderer final : public Component {

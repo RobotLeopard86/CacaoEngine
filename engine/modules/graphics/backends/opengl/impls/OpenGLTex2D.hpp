@@ -1,6 +1,6 @@
 #pragma once
 
-#include "impl/Tex2D.hpp"
+#include "Tex2D.impl.hpp"
 
 #include "glad/gl.h"
 
