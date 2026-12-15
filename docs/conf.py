@@ -56,7 +56,7 @@ exhale_projects_args = {
 									MACRO_EXPANSION = YES
 									EXPAND_ONLY_PREDEF = YES
                                     EXTRACT_PRIVATE = YES
-									PREDEFINED += CACAO_API=
+									PREDEFINED += CACAO_API=,ASTRASETUP=,ASTRA_REFLECT=,ASTRA_IGNORE=,ASTRA_ALIAS=
 									'''),
         "containmentFolder": "./api",
         "rootFileTitle": "API Reference"
