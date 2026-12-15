@@ -1,14 +1,14 @@
 #pragma once
 
-#include "Cacao/World/Transform.hpp"
+#include "Cacao/Game/Transform.hpp"
 #include "Cacao/Core/Exceptions.hpp"
 #include "Cacao/Graphics/MeshRenderer.hpp"
 #include "Cacao/Core/Resource.hpp"
 #include "Cacao/Core/ResourceManager.hpp"
 #include "Cacao/Audio/AudioPlayer.hpp"
 #include "DllHelper.hpp"
-#include "Cacao/World/Actor.hpp"
-#include "Cacao/World/World.hpp"
+#include "Cacao/Game/Actor.hpp"
+#include "Cacao/Game/World.hpp"
 #include "Cacao/Core/ResourceManager.hpp"
 
 #include "astra/serialized_substitute.hpp"

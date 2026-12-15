@@ -3,8 +3,8 @@ module_public_name_mapping = {
     'core': 'Core',
     'audio': 'Audio',
     'graphics': 'Graphics',
-    'io': 'IO',
-    'world': 'World'
+    'platform': 'Platform',
+    'game': 'Game'
 }
 foreach mod, files : engine_public
     foreach p : files

@@ -3,7 +3,7 @@
 #include "impls/VulkanMaterial.hpp"
 #include "impls/VulkanMesh.hpp"
 #include "impls/VulkanShader.hpp"
-#include "ImplAccessor.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 #include "vulkan/vulkan_enums.hpp"
 #include <chrono>
 

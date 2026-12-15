@@ -1,6 +1,6 @@
 #include "selfspinner.hpp"
 
-#include "Cacao/World/World.hpp"
+#include "Cacao/Game/World.hpp"
 
 #include "glm/trigonometric.hpp"
 

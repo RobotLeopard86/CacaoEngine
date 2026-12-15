@@ -1,7 +1,7 @@
 #include "Cacao/Core/CodeRegistry.hpp"
-#include "Cacao/World/Actor.hpp"
+#include "Cacao/Game/Actor.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "SingletonGet.hpp"
+#include "Core-Private/SingletonGet.hpp"
 
 #include <memory>
 #include <typeindex>

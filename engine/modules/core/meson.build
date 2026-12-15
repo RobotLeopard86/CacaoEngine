@@ -86,6 +86,5 @@ module_public += files(
     'public' / 'PAL.hpp',
     'public' / 'Resource.hpp',
     'public' / 'ResourceManager.hpp',
-    'public' / 'Substitutes.hpp',
-    'public' / 'TickController.hpp'
+    'public' / 'Substitutes.hpp'
 )

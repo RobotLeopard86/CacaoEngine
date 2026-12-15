@@ -1,8 +1,8 @@
 #include "../Context.hpp"
 #include "Cacao/Core/Exceptions.hpp"
 #include "Cacao/Core/Log.hpp"
-#include "ImplAccessor.hpp"
-#include "Win32Types.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Platform-Private/Win32Types.hpp"
 
 #include "glad/gl.h"
 #include "glad/wgl.h"

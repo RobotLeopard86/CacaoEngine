@@ -6,7 +6,7 @@
 #include "VulkanShader.hpp"
 #include "VulkanTex2D.hpp"
 #include "VulkanCubemap.hpp"
-#include "ImplAccessor.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 
 #include "exathread.hpp"
 #include "glm/gtc/type_ptr.hpp"

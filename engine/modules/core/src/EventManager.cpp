@@ -1,6 +1,6 @@
 #include "Cacao/Core/EventManager.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "SingletonGet.hpp"
+#include "Core-Private/SingletonGet.hpp"
 
 #include <stdexcept>
 

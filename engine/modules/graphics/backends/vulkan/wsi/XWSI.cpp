@@ -1,7 +1,7 @@
 #include "../VulkanModule.hpp"
-#include "X11Types.hpp"
+#include "Platform-Private/X11Types.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "ImplAccessor.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 #include "WSI.hpp"
 
 namespace Cacao {

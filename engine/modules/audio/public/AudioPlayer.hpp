@@ -1,7 +1,7 @@
 #pragma once
 
 #include "DllHelper.hpp"
-#include "Cacao/World/Actor.hpp"
+#include "Cacao/Game/Actor.hpp"
 #include "Cacao/Audio/Sound.hpp"
 
 namespace Cacao {

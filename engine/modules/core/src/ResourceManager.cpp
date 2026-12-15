@@ -3,11 +3,11 @@
 #include "Cacao/Core/Resource.hpp"
 #include "Cacao/Audio/Sound.hpp"
 #include "Cacao/Graphics/Tex2D.hpp"
-#include "Cacao/World/World.hpp"
-#include "ImplAccessor.hpp"
+#include "Cacao/Game/World.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 #include "exathread.hpp"
-#include "ResourceManager.impl.hpp"
-#include "SingletonGet.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Core-Private/SingletonGet.hpp"
 
 #include "libcacaoasset.hpp"
 

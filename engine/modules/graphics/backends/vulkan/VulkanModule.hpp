@@ -2,9 +2,9 @@
 
 #include "Cacao/Graphics/GPU.hpp"
 #include "Cacao/Graphics/Material.hpp"
-#include "PAL.impl.hpp"
-#include "GPUManager.impl.hpp"
-#include "BackendCommon.hpp"
+#include "Core-Private/PAL.impl.hpp"
+#include "Graphics-Private/Mesh.impl.hpp"
+#include "Graphics-Private/BackendCommon.hpp"
 
 #ifdef __linux__
 #ifdef HAS_X11

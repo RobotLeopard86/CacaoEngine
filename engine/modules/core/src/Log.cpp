@@ -1,6 +1,6 @@
 #include "Cacao/Core/Log.hpp"
 #include "Cacao/Core/Engine.hpp"
-#include "SingletonGet.hpp"
+#include "Core-Private/SingletonGet.hpp"
 
 #include "spdlog/sinks/stdout_color_sinks.h"
 #include "spdlog/sinks/basic_file_sink.h"

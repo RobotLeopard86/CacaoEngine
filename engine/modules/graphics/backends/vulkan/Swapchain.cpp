@@ -1,5 +1,5 @@
 #include "VulkanModule.hpp"
-#include "Cacao/IO/Window.hpp"
+#include "Cacao/Platform/Window.hpp"
 #include "Cacao/Core/Exceptions.hpp"
 #include "vulkan/vulkan.hpp"
 #include "vulkan/vulkan_core.h"

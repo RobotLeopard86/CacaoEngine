@@ -1,7 +1,7 @@
 #include "OpenGLMesh.hpp"
 #include "Cacao/Graphics/GPU.hpp"
 #include "../OpenGLModule.hpp"
-#include "CommandBufferCast.hpp"
+#include "Graphics-Private/CommandBufferCast.hpp"
 
 namespace Cacao {
 	void OpenGLMeshImpl::Bake(bool& success) {

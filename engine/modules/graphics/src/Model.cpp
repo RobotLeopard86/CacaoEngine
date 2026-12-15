@@ -3,8 +3,8 @@
 #include "Cacao/Graphics/Mesh.hpp"
 #include "assimp/material.h"
 #include "assimp/vector3.h"
-#include "ResourceManager.impl.hpp"
-#include "ImplAccessor.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 
 #include "assimp/Importer.hpp"
 #include "assimp/config.h"

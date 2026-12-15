@@ -2,7 +2,7 @@
 #include "Cacao/Core/Exceptions.hpp"
 #include "Cacao/Graphics/GPU.hpp"
 #include "../VulkanModule.hpp"
-#include "CommandBufferCast.hpp"
+#include "Graphics-Private/CommandBufferCast.hpp"
 
 namespace Cacao {
 	void VulkanCubemapImpl::Bake(bool& success) {

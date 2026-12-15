@@ -4,14 +4,14 @@
 #include "Cacao/Graphics/MeshRenderer.hpp"
 #include "Cacao/Core/PAL.hpp"
 #include "Cacao/Core/ResourceManager.hpp"
-#include "Cacao/World/WorldManager.hpp"
-#include "PALConfigurables.hpp"
-#include "SingletonGet.hpp"
-#include "GPUManager.impl.hpp"
-#include "PAL.impl.hpp"
-#include "TickController.impl.hpp"
-#include "ResourceManager.impl.hpp"
-#include "ImplAccessor.hpp"
+#include "Cacao/Game/WorldManager.hpp"
+#include "Core-Private/PALConfigurables.hpp"
+#include "Core-Private/SingletonGet.hpp"
+#include "Graphics-Private/Mesh.impl.hpp"
+#include "Core-Private/PAL.impl.hpp"
+#include "Game-Private/TickController.impl.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 #include "cacaoengine.astra.hpp"//To complete type definitions for reflectable types
 
 #include <atomic>

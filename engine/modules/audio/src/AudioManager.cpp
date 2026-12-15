@@ -1,6 +1,6 @@
 #include "Cacao/Audio/AudioManager.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "SingletonGet.hpp"
+#include "Core-Private/SingletonGet.hpp"
 
 #include "AL/al.h"
 #include "AL/alc.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../VulkanModule.hpp"
-#include "Shader.impl.hpp"
+#include "Graphics-Private/Shader.impl.hpp"
 
 #include <memory>
 

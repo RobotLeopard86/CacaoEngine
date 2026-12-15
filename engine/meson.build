@@ -15,7 +15,7 @@ subdir('data' / 'assets')
 subdir('data' / 'shaders')
 
 # Execute each module
-modules = ['core', 'audio', 'graphics', 'io', 'world']
+modules = ['core', 'audio', 'graphics', 'platform', 'game']
 foreach mod : modules
     # Reset module lists
     module_src = []
@@ -47,8 +47,8 @@ subdir('sdk' / 'public')
 subdir('sdk' / 'private')
 
 # Reflection
-engine_reflection = custom_target('cacaoengine.astra.hpp', output: 'cacaoengine.astra.hpp', input: [sdk_files['Actor.hpp@world'], 
-    sdk_files['MeshRenderer.hpp@graphics'], sdk_files['AudioPlayer.hpp@audio'], sdk_files['Script.hpp@world'], 
+engine_reflection = custom_target('cacaoengine.astra.hpp', output: 'cacaoengine.astra.hpp', input: [sdk_files['Actor.hpp@game'], 
+    sdk_files['MeshRenderer.hpp@graphics'], sdk_files['AudioPlayer.hpp@audio'], sdk_files['Script.hpp@game'], 
     sdk_files['Substitutes.hpp@core']], console: true, command: [astra.get_variable('astra_generator'), '-c', meson.global_build_root(), 
     '-o', meson.current_build_dir(), '-n', 'cacaoengine', '-b', meson.current_build_dir() / 'sdk' / 'public', '@INPUT@'], install: true, install_dir: 'include' / 'Cacao')
 

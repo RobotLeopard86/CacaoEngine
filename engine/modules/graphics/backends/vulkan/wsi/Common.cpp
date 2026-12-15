@@ -1,7 +1,7 @@
 #include "../VulkanModule.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "ImplAccessor.hpp"
-#include "Window.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Platform-Private/Window.impl.hpp"
 #include "WSI.hpp"
 
 #include <array>

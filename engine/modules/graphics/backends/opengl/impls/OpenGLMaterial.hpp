@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Material.impl.hpp"
+#include "Graphics-Private/Material.impl.hpp"
 
 #include "glad/gl.h"
 

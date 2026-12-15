@@ -1,10 +1,10 @@
 #include "Cacao/Graphics/Shader.hpp"
 #include "Cacao/Core/PAL.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "Shader.impl.hpp"
-#include "ResourceManager.impl.hpp"
-#include "ImplAccessor.hpp"
-#include "PALConfigurables.hpp"
+#include "Graphics-Private/Shader.impl.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Core-Private/PALConfigurables.hpp"
 
 namespace Cacao {
 	Shader::Shader(std::vector<unsigned char>&& shaderIR, libcacaoasset::Shader::Descriptor desc, const std::string& addr)

@@ -1,10 +1,10 @@
 #include "Cacao/Graphics/Cubemap.hpp"
 #include "Cacao/Core/PAL.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "Cubemap.impl.hpp"
-#include "ResourceManager.impl.hpp"
-#include "ImplAccessor.hpp"
-#include "PALConfigurables.hpp"
+#include "Graphics-Private/Cubemap.impl.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Core-Private/PALConfigurables.hpp"
 
 #include "libcacaoimage.hpp"
 

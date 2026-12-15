@@ -1,4 +1,4 @@
-#include "Targetgen.hpp"
+#include "Graphics-Private/Targetgen.hpp"
 #include "Cacao/Core/Exceptions.hpp"
 
 #include "libcacaoasset.hpp"

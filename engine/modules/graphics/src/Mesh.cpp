@@ -1,10 +1,10 @@
 #include "Cacao/Graphics/Mesh.hpp"
 #include "Cacao/Core/PAL.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "Mesh.impl.hpp"
-#include "ResourceManager.impl.hpp"
-#include "ImplAccessor.hpp"
-#include "PALConfigurables.hpp"
+#include "Graphics-Private/Mesh.impl.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Core-Private/PALConfigurables.hpp"
 
 namespace Cacao {
 	Mesh::Mesh(std::vector<Vertex>&& vtx, std::vector<glm::uvec3>&& idx, const std::string& addr)

@@ -3,11 +3,11 @@
 #include "Cacao/Core/Exceptions.hpp"
 #include "Cacao/Core/Log.hpp"
 #include "Cacao/Core/PAL.hpp"
-#include "ImplAccessor.hpp"
-#include "SafeGetenv.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Core-Private/SafeGetenv.hpp"
 
 #ifdef __linux__
-#include "Window.impl.hpp"
+#include "Platform-Private/Window.impl.hpp"
 #endif
 
 #include <memory>

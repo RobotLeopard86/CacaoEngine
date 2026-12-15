@@ -1,7 +1,7 @@
 #include "VulkanShader.hpp"
 #include "Cacao/Core/Exceptions.hpp"
 #include "../VulkanModule.hpp"
-#include "Targetgen.hpp"
+#include "Graphics-Private/Targetgen.hpp"
 
 #include "libcacaoasset.hpp"
 #include "vulkan/vulkan_core.h"

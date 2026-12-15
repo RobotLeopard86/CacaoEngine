@@ -3,7 +3,7 @@
 #include "Cacao/Core/Asset.hpp"
 #include "Cacao/Graphics/Cubemap.hpp"
 #include "Cacao/Graphics/Model.hpp"
-#include "Cacao/World/World.hpp"
+#include "Cacao/Game/World.hpp"
 #include "Cacao/Graphics/Material.hpp"
 #include "Cacao/Audio/Sound.hpp"
 #include "Cacao/Graphics/Tex2D.hpp"

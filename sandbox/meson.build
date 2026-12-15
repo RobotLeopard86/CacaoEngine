@@ -12,7 +12,7 @@ sandbox = shared_module('sandbox', sources: [
 ], include_directories: 'src', dependencies: gamehost_dep, name_prefix: '', install: false)
 
 # Copy runtime executable
-custom_target('sandbox_rtsetup', command: [hostdata['setup_script'], hostdata['filelist'], meson.current_build_dir(), '@OUTPUT0@'], output: [host_machine.system() == 'windows' ? 'sandbox.exe' : 'sandbox', hostdata['filenames']], build_by_default: true, depends: hostdata['files'])
+custom_target('sandbox_setup', command: [hostdata['setup_script'], hostdata['filelist'], meson.current_build_dir(), '@OUTPUT0@'], output: [host_machine.system() == 'windows' ? 'sandbox.exe' : 'sandbox', hostdata['filenames']], build_by_default: true, depends: hostdata['files'])
 
 # Specfile
 spec = configuration_data()

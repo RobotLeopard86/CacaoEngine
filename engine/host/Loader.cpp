@@ -8,7 +8,7 @@
 #include "Cacao/Graphics/Shader.hpp"
 #include "Cacao/Audio/Sound.hpp"
 #include "Cacao/Graphics/Tex2D.hpp"
-#include "Cacao/World/World.hpp"
+#include "Cacao/Game/World.hpp"
 
 #include "libcacaoasset.hpp"
 #include "libcacaoimage.hpp"

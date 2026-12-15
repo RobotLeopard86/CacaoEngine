@@ -1,10 +1,10 @@
 #pragma once
 
 #include "Cacao/Graphics/GPU.hpp"
-#include "PAL.impl.hpp"
-#include "GPUManager.impl.hpp"
-#include "BackendCommon.hpp"		// IWYU pragma: keep
-#include "Cacao/Core/Exceptions.hpp"// IWYU pragma: keep
+#include "Core-Private/PAL.impl.hpp"
+#include "Graphics-Private/Mesh.impl.hpp"
+#include "Graphics-Private/BackendCommon.hpp"// IWYU pragma: keep
+#include "Cacao/Core/Exceptions.hpp"		 // IWYU pragma: keep
 
 #include <queue>
 #include <future>

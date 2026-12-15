@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Cacao/Graphics/GPU.hpp"
-#include "Cacao/IO/Window.hpp"
+#include "Cacao/Platform/Window.hpp"
 #include "Cacao/Core/ResourceManager.hpp"
 #include "Cacao/Core/PAL.hpp"
 #include "Cacao/Audio/Sound.hpp"
@@ -9,11 +9,11 @@
 #include "Cacao/Graphics/Tex2D.hpp"
 #include "Cacao/Graphics/Cubemap.hpp"
 #include "Cacao/Graphics/Model.hpp"
-#include "Cacao/IO/Input.hpp"
-#include "Cacao/Core/TickController.hpp"
+#include "Cacao/Platform/Input.hpp"
+#include "Cacao/Game/TickController.hpp"
 #include "Cacao/Graphics/Shader.hpp"
 #include "Cacao/Graphics/Material.hpp"
-#include "Cacao/World/World.hpp"
+#include "Cacao/Game/World.hpp"
 
 #define IMPL(tp, ...) ImplAccessor::Get().Get##tp(__VA_ARGS__)
 #define RES_IMPL(tp, backend, var) static_cast<backend##tp##Impl&>(IMPL(tp, var))

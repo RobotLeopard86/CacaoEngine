@@ -1,7 +1,7 @@
 #include "OpenGLCubemap.hpp"
 #include "Cacao/Graphics/GPU.hpp"
 #include "../OpenGLModule.hpp"
-#include "CommandBufferCast.hpp"
+#include "Graphics-Private/CommandBufferCast.hpp"
 
 #include "glad/gl.h"
 #include "libcacaoimage.hpp"

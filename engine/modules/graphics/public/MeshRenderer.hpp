@@ -3,7 +3,7 @@
 #include "DllHelper.hpp"
 #include "Cacao/Graphics/Mesh.hpp"
 #include "Cacao/Graphics/Material.hpp"
-#include "Cacao/World/Actor.hpp"
+#include "Cacao/Game/Actor.hpp"
 
 namespace Cacao {
 	class CACAO_API ASTRA_REFLECT MeshRenderer final : public Component {

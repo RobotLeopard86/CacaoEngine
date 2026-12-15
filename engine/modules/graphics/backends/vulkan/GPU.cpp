@@ -2,7 +2,7 @@
 #include "Cacao/Core/EventManager.hpp"
 #include "Cacao/Core/Exceptions.hpp"
 #include "VulkanModule.hpp"
-#include "GPUManager.impl.hpp"
+#include "Graphics-Private/Mesh.impl.hpp"
 
 #include <future>
 #include <mutex>

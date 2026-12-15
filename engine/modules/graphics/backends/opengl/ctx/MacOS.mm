@@ -1,5 +1,5 @@
-#include "ImplAccessor.hpp"
-#import "MacOSTypes.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#import "Platform-Private/MacOSTypes.hpp"
 #include "Cacao/Core/Exceptions.hpp"
 #include "Cacao/Core/EventManager.hpp"
 #include "Context.hpp"

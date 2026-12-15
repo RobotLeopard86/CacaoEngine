@@ -47,11 +47,11 @@ cacao = subproject('cacaoengine', required: true, default_options: {
 your_project = shared_module('your_project', sources: [
     'src' / 'main.cpp',
 	cacao.get_variable('engine_reflection')
-], include_directories: 'src', dependencies: cacao.get_variable('cacaort_dep'), name_prefix: '', install: false)
+], include_directories: 'src', dependencies: cacao.get_variable('gamehost_dep'), name_prefix: '', install: false)
 
 # Copy runtime executable
-rtdata = cacao.get_variable('rtdata')
-custom_target('rtsetup', command: [rtdata['setup_script'], rtdata['filelist'], meson.current_build_dir(), '@OUTPUT0@'], output: [host_machine.system() == 'windows' ? 'your_project.exe' : 'your_project', rtdata['filenames']], build_by_default: true, depends: rtdata['files'])
+hostdata = cacao.get_variable('hostdata')
+custom_target('setup', command: [hostdata['setup_script'], hostdata['filelist'], meson.current_build_dir(), '@OUTPUT0@'], output: [host_machine.system() == 'windows' ? 'your_project.exe' : 'your_project', hostdata['filenames']], build_by_default: true, depends: hostdata['files'])
 
 # Specfile
 spec = configuration_data()
@@ -222,7 +222,7 @@ You may be wondering what some of those macros are. These are what allow Cacao E
 # Reflection
 reflection = custom_target('yourproject.astra.hpp', output: 'yourproject.astra.hpp',
 	input: ['src' / 'spinner.hpp'], console: true, command: [cacao.get_variable('astra').get_variable('astra_generator'), '-c', meson.global_build_root(), '-o', 
-	meson.current_build_dir(), '-n', 'your_project', '-s', cacao.get_variable('engine_reflection')[0].full_path().replace('hpp', 'json'), '@INPUT@'], depends: cacao.get_variable('engine_reflection'))
+	meson.current_build_dir(), '-n', 'your_project', '-b', meson.current_build_dir() / 'src', '-s', cacao.get_variable('engine_reflection')[0].full_path().replace('hpp', 'json'), '@INPUT@'], depends: cacao.get_variable('engine_reflection'))
 ```  
 
 And be sure to add the `reflection` variable to your game binary sources list.  

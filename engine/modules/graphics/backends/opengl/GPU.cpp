@@ -1,9 +1,9 @@
 #include "Cacao/Graphics/GPU.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "Cacao/IO/Window.hpp"
+#include "Cacao/Platform/Window.hpp"
 #include "OpenGLModule.hpp"
 #include "Context.hpp"
-#include "CommandBufferCast.hpp"
+#include "Graphics-Private/CommandBufferCast.hpp"
 
 #include "glad/gl.h"
 

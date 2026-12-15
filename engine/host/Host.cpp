@@ -1,7 +1,7 @@
 #include "Cacao/Core/CodeRegistry.hpp"
 #include "Cacao/Core/Exceptions.hpp"
 #include "Cacao/Core/Log.hpp"
-#include "Cacao/World/WorldManager.hpp"
+#include "Cacao/Game/WorldManager.hpp"
 #include "Host.hpp"
 #include "abi/ABI.hpp"
 

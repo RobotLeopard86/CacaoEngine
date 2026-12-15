@@ -2,9 +2,9 @@
 #include "Cacao/Graphics/GPU.hpp"
 #include "Cacao/Core/Log.hpp"
 #include "Context.hpp"
-#include "Cacao/IO/Window.hpp"
+#include "Cacao/Platform/Window.hpp"
 #include "Cacao/Core/PAL.hpp"
-#include "ImplAccessor.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 
 #include "glad/gl.h"
 #undef Yield

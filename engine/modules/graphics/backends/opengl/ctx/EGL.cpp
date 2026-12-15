@@ -2,15 +2,15 @@
 #include "Cacao/Core/EventConsumer.hpp"
 #include "Cacao/Core/EventManager.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "ImplAccessor.hpp"
-#include "RenderDoc.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Graphics-Private/RenderDoc.hpp"
 
 #ifdef HAS_X11
-#include "X11Types.hpp"
+#include "Platform-Private/X11Types.hpp"
 #endif
 
 #ifdef HAS_WAYLAND
-#include "WaylandTypes.hpp"
+#include "Platform-Private/WaylandTypes.hpp"
 #endif
 
 #include <EGL/egl.h>

@@ -6,7 +6,7 @@
 #include "OpenGLShader.hpp"
 #include "OpenGLTex2D.hpp"
 #include "OpenGLCubemap.hpp"
-#include "ImplAccessor.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 
 #include "glad/gl.h"
 #include "glm/gtc/type_ptr.hpp"

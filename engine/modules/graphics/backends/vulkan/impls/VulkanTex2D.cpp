@@ -2,7 +2,7 @@
 #include "Cacao/Core/Exceptions.hpp"
 #include "Cacao/Graphics/GPU.hpp"
 #include "../VulkanModule.hpp"
-#include "CommandBufferCast.hpp"
+#include "Graphics-Private/CommandBufferCast.hpp"
 #include "vulkan/vulkan_core.h"
 #include "vulkan/vulkan_enums.hpp"
 #include "vulkan/vulkan_structs.hpp"

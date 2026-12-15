@@ -2,8 +2,8 @@
 #include "Cacao/Core/Exceptions.hpp"
 #include "Cacao/Graphics/GPU.hpp"
 #include "../OpenGLModule.hpp"
-#include "CommandBufferCast.hpp"
-#include "Targetgen.hpp"
+#include "Graphics-Private/CommandBufferCast.hpp"
+#include "Graphics-Private/Targetgen.hpp"
 
 #include "glad/gl.h"
 

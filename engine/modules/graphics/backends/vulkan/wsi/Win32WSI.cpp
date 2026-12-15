@@ -1,8 +1,8 @@
 #include "../VulkanModule.hpp"
-#include "Win32Types.hpp"
+#include "Platform-Private/Win32Types.hpp"
 #include "WSI.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "ImplAccessor.hpp"
+#include "Core-Private/ImplAccessor.hpp"
 
 namespace Cacao {
 	void Win32_CreateSurface() {

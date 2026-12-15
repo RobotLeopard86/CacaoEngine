@@ -1,5 +1,5 @@
 #include "Cacao/Core/Engine.hpp"
-#include "Cacao/World/Actor.hpp"
+#include "Cacao/Game/Actor.hpp"
 #include "Cacao/Core/CodeRegistry.hpp"
 #include "Cacao/Graphics/GPU.hpp"
 #include "Cacao/Core/Log.hpp"
@@ -9,22 +9,22 @@
 #include "Cacao/Graphics/MeshRenderer.hpp"
 #include "Cacao/Audio/AudioPlayer.hpp"
 #include "Cacao/Core/Resource.hpp"
-#include "Cacao/Core/TickController.hpp"
-#include "Cacao/IO/Window.hpp"
+#include "Cacao/Game/TickController.hpp"
+#include "Cacao/Platform/Window.hpp"
 #include "Cacao/Core/PAL.hpp"
-#include "SingletonGet.hpp"
-#include "ImplAccessor.hpp"
-#include "PAL.impl.hpp"
-#include "GPUManager.impl.hpp"
-#include "ResourceManager.impl.hpp"
-#include "RenderDoc.hpp"
+#include "Core-Private/SingletonGet.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Core-Private/PAL.impl.hpp"
+#include "Graphics-Private/Mesh.impl.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Graphics-Private/RenderDoc.hpp"
 
 
 #ifdef _WIN32
 #include <Windows.h>
 #include <shlobj.h>
 #else
-#include "SafeGetenv.hpp"
+#include "Core-Private/SafeGetenv.hpp"
 #endif
 
 #ifndef CACAO_VER

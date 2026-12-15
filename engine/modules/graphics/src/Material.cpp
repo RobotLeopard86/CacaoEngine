@@ -1,10 +1,10 @@
 #include "Cacao/Graphics/Material.hpp"
 #include "Cacao/Core/PAL.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "Material.impl.hpp"
-#include "ResourceManager.impl.hpp"
-#include "ImplAccessor.hpp"
-#include "PALConfigurables.hpp"
+#include "Graphics-Private/Material.impl.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Core-Private/PALConfigurables.hpp"
 
 #include "libcacaoasset.hpp"
 

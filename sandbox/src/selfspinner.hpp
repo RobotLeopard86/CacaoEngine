@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Cacao/World/Script.hpp"
+#include "Cacao/Game/Script.hpp"
 
 using namespace Cacao;
 

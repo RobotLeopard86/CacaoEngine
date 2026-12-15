@@ -2,11 +2,12 @@
 
 #include "Cacao/Graphics/Mesh.hpp"
 #include "Cacao/Graphics/MeshRenderer.hpp"
-#include "Cacao/World/Script.hpp"
-#include "GPUManager.impl.hpp"
-#include "TickController.impl.hpp"
-#include "ImplAccessor.hpp"
-#include "SingletonGet.hpp"
+#include "Cacao/Game/Script.hpp"
+#include "Graphics-Private/Mesh.impl.hpp"
+#include "Graphics-Private/GPUManager.impl.hpp"
+#include "Game-Private/TickController.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Core-Private/SingletonGet.hpp"
 
 #define GLM_ENABLE_EXPERIMENTAL
 #include "glm/gtx/norm.hpp"

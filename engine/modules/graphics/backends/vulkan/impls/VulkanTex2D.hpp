@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Tex2D.impl.hpp"
+#include "Graphics-Private/Tex2D.impl.hpp"
 
 #include "../VulkanModule.hpp"
 

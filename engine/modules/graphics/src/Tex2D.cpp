@@ -1,10 +1,10 @@
 #include "Cacao/Graphics/Tex2D.hpp"
 #include "Cacao/Core/PAL.hpp"
 #include "Cacao/Core/Exceptions.hpp"
-#include "Tex2D.impl.hpp"
-#include "ResourceManager.impl.hpp"
-#include "ImplAccessor.hpp"
-#include "PALConfigurables.hpp"
+#include "Graphics-Private/Tex2D.impl.hpp"
+#include "Core-Private/ResourceManager.impl.hpp"
+#include "Core-Private/ImplAccessor.hpp"
+#include "Core-Private/PALConfigurables.hpp"
 
 #include "libcacaoimage.hpp"
 

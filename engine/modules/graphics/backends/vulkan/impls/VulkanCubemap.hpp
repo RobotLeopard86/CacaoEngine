@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Cubemap.impl.hpp"
+#include "Graphics-Private/Cubemap.impl.hpp"
 
 #include "../VulkanModule.hpp"
 
