@@ -51,7 +51,7 @@ exhale_projects_args = {
 									INPUT = INPUT = ../engine/modules/audio/public,../engine/modules/core/public,../engine/modules/game/public,../engine/modules/graphics/public,../engine/modules/system/public
 									HIDE_UNDOC_MEMBERS = YES
 									MAX_INITIALIZER_LINES = 0
-									EXCLUDE_SYMBOLS = CACAO_KEY*,CACAO_BUTTON*,GLM*,std*,CACAO_API
+									EXCLUDE_SYMBOLS = CACAO_KEY*,CACAO_BUTTON*,GLM*,std*,CACAO_API,ASTRASETUP,ASTRA_REFLECT,ASTRA_IGNORE,ASTRA_ALIAS
                                     ENABLE_PREPROCESSING = YES
 									MACRO_EXPANSION = YES
 									EXPAND_ONLY_PREDEF = YES
