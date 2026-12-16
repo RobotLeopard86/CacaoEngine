@@ -6,12 +6,15 @@ on:
   push:
     branches: [main, dev]
   release:
-        types: [published]
+    types: [published]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -23,15 +26,13 @@ jobs:
           python-version: "3.14"
       - name: Install dependencies
         run: |
-          sudo apt-get update;
+          sudo apt-get update
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get install doxygen -y
-          cd docs
-          pip install -r requirements.txt
+          pip install -r docs/requirements.txt
       - name: Create temporary directory for build
         run: |
           git clone ${{ github.server_url }}/${{ github.repository }} /tmp/PAGESBUILD -b gh-pages
-          git -C /tmp/PAGESBUILD pull
       - name: Determine version to build
         run: |
           if [ "${{ github.event_name }}" = "release" ]; then
@@ -41,25 +42,30 @@ jobs:
           fi
       - name: Build documentation
         run: |
-          echo "Building documentation for version " ${BUILDVER}
-          cd docs
-          rm -rvf /tmp/PAGESBUILD/${BUILDVER}
-          sphinx-build -b html -j auto -a . /tmp/PAGESBUILD/${BUILDVER}
-          cd /tmp/PAGESBUILD
-          find . -path "*doctrees*" -exec rm -rvf "{}" +
+          echo "Building documentation for version ${BUILDVER}"
+          rm -rf /tmp/PAGESBUILD/${BUILDVER}
+          sphinx-build -b html -j auto -a docs /tmp/PAGESBUILD/${BUILDVER}
+          find /tmp/PAGESBUILD -path "*doctrees*" -exec rm -rf "{}" +
       - name: Redirect stable link
         if: ${{ github.event_name == 'release' }}
         run: |
-            cd /tmp/PAGESBUILD
-            echo "Redirecting stable link to newly released version " $BUILDVER
-            rm -rf stable
-            ln -s $BUILDVER stable
+          cd /tmp/PAGESBUILD
+          echo "Copying newly released version $BUILDVER to stable"
+          rm -rf stable
+          # 2. Copy instead of symlink (GitHub Pages artifacts forbid symlinks)
+          cp -r "$BUILDVER" stable
+      - name: Prepare clean artifact directory
+        run: |
+          # 3. Exclude .git so the Pages artifact only contains web files
+          rsync -av --exclude='.git' /tmp/PAGESBUILD/ /tmp/SITE/
       - name: Setup GitHub Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: /tmp/PAGESBUILD
+          path: /tmp/SITE
+      - name: Wait for artifact indexing
+        run: sleep 15
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
@@ -79,4 +85,4 @@ jobs:
           directory: /tmp/PAGESBUILD
       - name: Cleanup build directory
         run: |
-          rm -rvf /tmp/PAGESBUILD
+          rm -rf /tmp/PAGESBUILD /tmp/SITE
