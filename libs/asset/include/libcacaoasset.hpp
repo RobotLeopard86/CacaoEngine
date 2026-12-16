@@ -72,6 +72,9 @@ namespace libcacaoasset {
 	 */
 	struct CACAO_API Shader {
 		std::vector<unsigned char> irCode;///<Compiled Slang IR
+		/**
+		 * @brief Information about a shader's interface
+		 */
 		struct CACAO_API Descriptor {
 			/**
 			 * @brief The dimensional domain that the shader expects for input
@@ -96,6 +99,9 @@ namespace libcacaoasset {
 			 * @brief Info about a uniform parameter
 			 */
 			struct CACAO_API UniformParameter {
+				/**
+				 * @brief Type of data stored in the parameter
+				 */
 				enum class DataType : uint8_t {
 					Int = 0xD1,		///<32-bit signed integer
 					UInt = 0xE1,	///<32-bit unsigned integer

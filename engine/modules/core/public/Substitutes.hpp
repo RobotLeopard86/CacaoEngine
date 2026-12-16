@@ -21,6 +21,7 @@
 
 #include <cstdint>
 
+///@cond
 using namespace Cacao;
 
 template<>
@@ -304,3 +305,4 @@ struct CACAO_API ASTRA_REFLECT astra::SerializedSubstitute<Transform> : public A
 
 	SerializedSubstitute() = default;
 };
+///@endcond

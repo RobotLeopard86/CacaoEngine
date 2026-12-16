@@ -51,12 +51,16 @@ exhale_projects_args = {
 									INPUT = ../engine/modules/audio/public,../engine/modules/core/public,../engine/modules/game/public,../engine/modules/graphics/public,../engine/modules/platform/public
 									HIDE_UNDOC_MEMBERS = YES
 									MAX_INITIALIZER_LINES = 0
-									EXCLUDE_SYMBOLS = CACAO_KEY*,CACAO_BUTTON*,GLM*,std*,CACAO_API,ASTRASETUP,ASTRA_REFLECT,ASTRA_IGNORE,ASTRA_ALIAS
+									EXCLUDE_SYMBOLS = CACAO_KEY*,CACAO_BUTTON*,GLM*,std*,CACAO_API,ASTRASETUP,ASTRA_REFLECT,ASTRA_IGNORE,ASTRA_ALIAS,SerializedSubstitute*,astra*
                                     ENABLE_PREPROCESSING = YES
 									MACRO_EXPANSION = YES
 									EXPAND_ONLY_PREDEF = YES
                                     EXTRACT_PRIVATE = YES
-									PREDEFINED += CACAO_API=,ASTRASETUP=,ASTRA_REFLECT=,ASTRA_IGNORE=,ASTRA_ALIAS=
+									PREDEFINED += CACAO_API=
+                                    PREDEFINED += ASTRASETUP=
+                                    PREDEFINED += ASTRA_REFLECT=
+                                    PREDEFINED += ASTRA_IGNORE=
+                                    PREDEFINED += ASTRA_ALIAS=
 									'''),
         "containmentFolder": "./api",
         "rootFileTitle": "API Reference"

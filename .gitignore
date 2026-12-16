@@ -39,6 +39,7 @@ docs/*
 !docs/switcher.json
 !docs/myexhale
 docs/myexhale/build
+docs/myexhale/exhale.egg-info
 
 # Don't send macOS .DS_Store files
 .DS_Store

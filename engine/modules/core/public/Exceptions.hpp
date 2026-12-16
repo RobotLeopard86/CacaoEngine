@@ -61,17 +61,45 @@ namespace Cacao {
 	 *
 	 * @param condition The condition to check.
 	 * @param message The human-readable message to print if the condition is false
+	 */
+	template<typename E>
+		requires std::is_base_of_v<Exception, E>
+	CACAO_API void Check(bool condition, std::string_view message) {
+		if(!condition) {
+			E ex(std::string {message});
+			Logger::Engine(Logger::Level::Error) << ex.what();
+			throw ex;
+		}
+	}
+
+	/**
+	 * @brief Checks if the condition is true, and throws an exception if not
+	 *
+	 * @param condition The condition to check.
+	 * @param message The human-readable message to print if the condition is false
 	 * @param unwindFn A function to clean up state before exception throwing should the condition be false (to handle non-RAII-conformant stuff)
 	 */
 	template<typename E>
 		requires std::is_base_of_v<Exception, E>
-	CACAO_API void Check(bool condition, std::string_view message, std::function<void()> unwindFn = []() {}) {
+	CACAO_API void Check(bool condition, std::string_view message, std::function<void()> unwindFn) {
 		if(!condition) {
 			unwindFn();
 			E ex(std::string {message});
 			Logger::Engine(Logger::Level::Error) << ex.what();
 			throw ex;
 		}
+	}
+
+	/**
+	 * @brief Checks if the shared_ptr contains a value, and throws an exception if not
+	 *
+	 * @param ptr The shared_ptr to check for a value.
+	 * @param message The human-readable message to print if the condition is false
+	 */
+	template<typename P, typename E>
+		requires std::is_base_of_v<Exception, E>
+	CACAO_API void Check(std::shared_ptr<P> ptr, std::string_view message) {
+		Check<E>((bool)ptr, message);
 	}
 
 	/**
