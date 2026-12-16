@@ -64,7 +64,6 @@ namespace Cacao {
 
 	///@cond
 	//Declare explicitly allowed specializations
-	///@cond
 	template<>
 	CACAO_API bool Resource::ValidateResourceAddr<Tex2D>(const std::string& addr);
 
