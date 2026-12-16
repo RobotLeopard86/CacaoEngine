@@ -44,7 +44,8 @@ jobs:
         run: |
           echo "Building documentation for version ${BUILDVER}"
           rm -rf /tmp/PAGESBUILD/${BUILDVER}
-          sphinx-build -b html -j auto -a docs /tmp/PAGESBUILD/${BUILDVER}
+          cd docs
+          sphinx-build -b html -j auto -a . /tmp/PAGESBUILD/${BUILDVER}
           find /tmp/PAGESBUILD -path "*doctrees*" -exec rm -rf "{}" +
       - name: Redirect stable link
         if: ${{ github.event_name == 'release' }}
