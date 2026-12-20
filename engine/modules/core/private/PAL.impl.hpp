@@ -4,15 +4,13 @@
 #include <unordered_map>
 #include <functional>
 
-#include "Cacao/Graphics/Material.hpp"
 #include "DllHelper.hpp"
+#include "Cacao/Graphics/Material.hpp"
 #include "Cacao/Graphics/GPU.hpp"
 #include "Cacao/Core/PAL.hpp"
-
 #include "Cacao/Graphics/Mesh.hpp"
 #include "Cacao/Graphics/Tex2D.hpp"
 #include "Cacao/Graphics/Cubemap.hpp"
-#include "GPUManager.hpp"
 #include "Cacao/Graphics/Shader.hpp"
 #include "Cacao/Graphics/Material.hpp"
 

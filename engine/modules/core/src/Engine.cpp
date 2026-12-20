@@ -16,6 +16,7 @@
 #include "Core-Private/ImplAccessor.hpp"
 #include "Core-Private/PAL.impl.hpp"
 #include "Graphics-Private/Mesh.impl.hpp"
+#include "Graphics-Private/GPUManager.impl.hpp"
 #include "Core-Private/ResourceManager.impl.hpp"
 #include "Graphics-Private/RenderDoc.hpp"
 

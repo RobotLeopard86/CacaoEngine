@@ -13,6 +13,7 @@
 #include "Graphics-Private/Mesh.impl.hpp"
 #include "Graphics-Private/Shader.impl.hpp"
 #include "Graphics-Private/Material.impl.hpp"
+#include "Graphics-Private/GPUManager.impl.hpp"
 
 namespace Cacao {
 	PAL::PAL() {

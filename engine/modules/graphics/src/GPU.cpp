@@ -8,6 +8,7 @@
 #include "Core-Private/PALConfigurables.hpp"
 #include "Core-Private/SingletonGet.hpp"
 #include "Graphics-Private/Mesh.impl.hpp"
+#include "Graphics-Private/GPUManager.impl.hpp"
 #include "Core-Private/PAL.impl.hpp"
 #include "Game-Private/TickController.impl.hpp"
 #include "Core-Private/ResourceManager.impl.hpp"

@@ -20,7 +20,7 @@ freetype_sp = subproject('freetype2', required: true, default_options: ['default
 freetype_dep = freetype_sp.get_variable('freetype_dep')
 
 # Configure Harfbuzz
-harfbuzz_sp = subproject('harfbuzz', required: true, default_options: ['default_library=static', 'freetype=enabled', 'cairo=disabled', 'graphite2=disabled', 'glib=disabled', 'gobject=disabled', 'chafa=disabled', 'icu=enabled', 'gdi=disabled', 'directwrite=disabled', 'coretext=disabled', 'wasm=disabled', 'tests=disabled', 'introspection=disabled', 'docs=disabled', 'utilities=disabled'])
+harfbuzz_sp = subproject('harfbuzz', required: true, default_options: ['default_library=static', 'freetype=enabled', 'cairo=disabled', 'graphite2=disabled', 'glib=disabled', 'zlib=disabled', 'gobject=disabled', 'chafa=disabled', 'icu=enabled', 'gdi=disabled', 'directwrite=disabled', 'coretext=disabled', 'wasm=disabled', 'tests=disabled', 'introspection=disabled', 'docs=disabled', 'utilities=disabled'])
 harfbuzz_dep = harfbuzz_sp.get_variable('libharfbuzz_dep')
 harfbuzz_icu_dep = harfbuzz_sp.get_variable('libharfbuzz_icu_dep')
 harfbuzz_sub_dep = harfbuzz_sp.get_variable('libharfbuzz_subset_dep')

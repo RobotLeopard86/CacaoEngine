@@ -3,6 +3,7 @@
 #include "Cacao/Graphics/GPU.hpp"
 #include "Core-Private/PAL.impl.hpp"
 #include "Graphics-Private/Mesh.impl.hpp"
+#include "Graphics-Private/GPUManager.impl.hpp"
 #include "Graphics-Private/BackendCommon.hpp"// IWYU pragma: keep
 #include "Cacao/Core/Exceptions.hpp"		 // IWYU pragma: keep
 

@@ -45,6 +45,11 @@ engine_args_objcpp = engine_args_objcpp.flatten()
 sdk_files = {}
 subdir('sdk' / 'public')
 subdir('sdk' / 'private')
+sdkdummy_src = ['sdk' / 'dummy.cpp']
+foreach _, f : sdk_files
+    sdkdummy_src += f
+endforeach
+sdkdummy = static_library('sdkdummy', sources: sdkdummy_src, install: false)
 
 # Reflection
 engine_reflection = custom_target('cacaoengine.astra.hpp', output: 'cacaoengine.astra.hpp', input: [sdk_files['Actor.hpp@game'], 
@@ -54,7 +59,7 @@ engine_reflection = custom_target('cacaoengine.astra.hpp', output: 'cacaoengine.
 
 # Engine library
 libs_headers = include_directories('..' / 'libs' / 'asset' / 'include', '..' / 'libs' / 'image' / 'include', '..' / 'libs' / 'common' / 'include')
-libcacao = shared_library('cacao', sources: [engine_srcs, engine_reflection], include_directories: [include_directories('sdk' / 'public', 'sdk' / 'private'), libs_headers], dependencies: engine_deps, cpp_args: engine_args, objcpp_args: engine_args_objcpp, install: true)
+libcacao = shared_library('cacao', sources: [engine_srcs, engine_reflection], include_directories: [include_directories('sdk' / 'public', 'sdk' / 'private'), libs_headers], dependencies: engine_deps, cpp_args: engine_args, objcpp_args: engine_args_objcpp, link_whole: sdkdummy, install: true)
 
 # Engine dependency
 cacao_dep = declare_dependency(include_directories: [include_directories('sdk' / 'public'), libs_headers], link_with: libcacao, sources: [engine_reflection], dependencies: [crossguid_headers, glm_dep, exathread_dep, commonlib_dep, astra_dep])

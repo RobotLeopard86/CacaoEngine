@@ -111,7 +111,7 @@ namespace Cacao {
 	 */
 	template<typename P, typename E>
 		requires std::is_base_of_v<Exception, E>
-	CACAO_API void Check(std::shared_ptr<P> ptr, std::string_view message, std::function<void()> unwindFn = []() {}) {
+	CACAO_API void Check(std::shared_ptr<P> ptr, std::string_view message, std::function<void()> unwindFn) {
 		Check<E>((bool)ptr, message, unwindFn);
 	}
 }

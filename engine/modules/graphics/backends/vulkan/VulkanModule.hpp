@@ -4,6 +4,7 @@
 #include "Cacao/Graphics/Material.hpp"
 #include "Core-Private/PAL.impl.hpp"
 #include "Graphics-Private/Mesh.impl.hpp"
+#include "Graphics-Private/GPUManager.impl.hpp"
 #include "Graphics-Private/BackendCommon.hpp"
 
 #ifdef __linux__
