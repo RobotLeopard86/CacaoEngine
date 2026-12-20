@@ -33,7 +33,7 @@ When handling errors or unexpected outcomes in code, always use the `Check` util
 
 ## Public Headers
 The public header files are those located in the following locations:
-* `engine/include`
+* `engine/modules/*/public`
 * `libs/audiodecoder/include`
 * `libs/common/include`
 * `libs/asset/include`

@@ -42,7 +42,7 @@ Instructions for AI coding tools working in this repository. This file follows t
 ## Public Headers
 
 Public header locations:
-- `engine/include`
+- `engine/modules/*/public`
 - `libs/audiodecoder/include`
 - `libs/common/include`
 - `libs/asset/include`
