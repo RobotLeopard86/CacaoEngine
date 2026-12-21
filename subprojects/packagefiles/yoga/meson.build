@@ -5,6 +5,27 @@ if get_option('buildtype').contains('debug')
     add_project_arguments('-DDEBUG', language: 'cpp')
 endif
 
+# Windows definitions
+if host_machine.system() == 'windows'
+    windows_defs = ['-D_DLL', '-D_MT']
+	if get_option('buildtype') == 'debug'
+		windows_defs += '-D_DEBUG'
+		windows_defs += '-D_ITERATOR_DEBUG_LEVEL=2'
+        if argsyntax == 'gcc'
+		    windows_defs += '-fms-runtime-lib=dll_dbg'
+        else
+            windows_defs += '/MDd'
+        endif
+	else
+		if argsyntax == 'gcc'
+		    windows_defs += '-fms-runtime-lib=dll'
+        else
+            windows_defs += '/MD'
+        endif
+	endif
+    add_project_arguments(windows_defs, language: 'cpp')
+endif
+
 # Android log library
 deps = []
 if host_machine.system() == 'android'
